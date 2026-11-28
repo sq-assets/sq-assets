@@ -55,14 +55,14 @@
       media.style.setProperty('--pr-top',Math.max(hb,hb+(innerHeight-hb-media.offsetHeight)/2)+'px')}
     const place=()=>{const big=media.querySelector('.pr-big,.pr-media>img:not(.pr-stk)');if(!big)return;
       const W=media.offsetWidth,H=media.offsetHeight,b=big.getBoundingClientRect(),m=media.getBoundingClientRect();
-      const bx=b.left-m.left,by=b.top-m.top,bw=b.width,bh=b.height,pad=W*.04;
+      const gap=parseFloat(getComputedStyle(el).columnGap)||0,pad=W*.03;
+      /* zone: from the right edge of the number to just before the paragraph */
+      const x0=b.right-m.left+pad,x1=Math.max(x0+10,W+gap*.85),yc=(b.top-m.top)+b.height/2,yh=b.height*.7*SPREAD;
       stk.forEach((l,i)=>{const done=[];l.forEach((im,k)=>{
-        const sz=im.offsetWidth||W*.12;let x=0,y=0;
-        for(let t=0;t<60;t++){const r=v=>rnd(i*977+k*61+t*13+v);
-          x=-W*.12*SPREAD+r(1)*W*(1+.2*SPREAD);y=-H*.4*SPREAD+r(2)*H*(1+.8*SPREAD);
-          const inNum=x>bx-pad-sz/2&&x<bx+bw+pad+sz/2&&y>by-pad-sz/2&&y<by+bh+pad+sz/2;
-          const close=done.some(([px,py])=>Math.hypot(px-x,py-y)<sz*1.3);
-          if(!inNum&&!close)break}
+        const sz=im.offsetWidth||40;let x=0,y=0;
+        for(let t=0;t<80;t++){const r=v=>rnd(i*977+k*61+t*13+v);
+          x=x0+sz/2+r(1)*Math.max(x1-x0-sz,0);y=yc-yh+r(2)*yh*2;
+          if(!done.some(([px,py])=>Math.hypot(px-x,py-y)<sz*1.15))break}
         done.push([x,y]);im.style.left=x+'px';im.style.top=y+'px'})})};
     const steps=[...text.children],pics=[...media.querySelectorAll('.pr-big,.pr-media>img:not(.pr-stk)')];let cur=-1,raf=0;
     const show=k=>{if(k===cur)return;cur=k;steps.forEach((s,i)=>s.classList.toggle('on',i===k));pics.forEach((p,i)=>p.classList.toggle('on',i===k))};
