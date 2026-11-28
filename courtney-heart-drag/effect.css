@@ -1,0 +1,45 @@
+/* Courtney Tibbets Events: heart add-on for infinate-drag. Kill Vanilla Studio, killvanillastudio.com */
+@media (max-width:768px){
+  .ddg-gallery .ddg-text,#ddg-section #ddg-text{padding-bottom:60px!important;align-items:flex-end!important}
+}
+/* hearts */
+.ddg-gallery[data-hover="heart"] .ddg-tile{overflow:visible!important;transition:filter .4s ease}
+.ddg-gallery[data-hover="heart"] .ddg-tile img{
+  --h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C20 66 4 50 4 30 C4 15 16 4 30 4 C39 4 46 9 50 17 C54 9 61 4 70 4 C84 4 96 15 96 30 C96 50 80 66 50 88Z'/%3E%3C/svg%3E");
+  -webkit-mask:var(--h) center/contain no-repeat;
+          mask:var(--h) center/contain no-repeat;
+  transform:none!important;
+  rotate:var(--r,0deg);
+  scale:var(--heart-fill,1.15);
+  translate:calc(var(--jx,0%) * var(--jitter,1)) calc(var(--jy,0%) * var(--jitter,1));
+  transition:scale .5s cubic-bezier(.2,.8,.2,1)!important;
+  animation:none!important;
+}
+/* tilt */
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(3n+1) img{--r:calc(-9deg * var(--tilt,1))}
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(3n+2) img{--r:calc(6deg * var(--tilt,1))}
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(3n) img{--r:calc(-3deg * var(--tilt,1))}
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(5n) img{--r:calc(13deg * var(--tilt,1))}
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(7n) img{--r:calc(-15deg * var(--tilt,1))}
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(11n) img{--r:calc(3deg * var(--tilt,1))}
+/* scatter */
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(2n) img{--jx:8%;--jy:-6%}
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(3n) img{--jx:-10%;--jy:5%}
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(4n+1) img{--jx:4%;--jy:11%}
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(5n+2) img{--jx:-7%;--jy:-10%}
+.ddg-gallery[data-hover="heart"] .ddg-tile:nth-child(7n+3) img{--jx:12%;--jy:3%}
+/* hover: glow + grow */
+.ddg-gallery[data-hover="heart"] .ddg-stage:not(.ddg-dragging) .ddg-tile:hover{
+  filter:drop-shadow(0 0 var(--glow-size,14px) var(--heart-glow,#F6C9C4)) drop-shadow(0 0 calc(var(--glow-size,14px)*2) var(--heart-glow,#F6C9C4));
+}
+.ddg-gallery[data-hover="heart"] .ddg-stage:not(.ddg-dragging) .ddg-tile:hover img{
+  scale:calc(var(--heart-fill,1.15) * var(--heart-grow,1.2));
+}
+/* heading: one line on desktop, split at | on phones */
+.ddg-gallery .ddg-heading h1{font-size:var(--ddg-heading-size)!important;line-height:.95!important;white-space:nowrap}
+.ddg-gallery .ddg-heading h1 span{display:inline}
+.ddg-gallery .ddg-heading h1 span+span::before{content:" "}
+@media (max-width:768px){
+  .ddg-gallery .ddg-heading h1 span{display:block}
+  .ddg-gallery .ddg-heading h1 span+span::before{content:none}
+}

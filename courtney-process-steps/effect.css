@@ -1,0 +1,33 @@
+/* Courtney Tibbets Events: process steps. Kill Vanilla Studio, killvanillastudio.com */
+.process{display:grid;grid-template-columns:1fr 1fr;gap:var(--pr-gap,6vw);align-items:start;width:100%}
+.process.pr-noimg{grid-template-columns:1fr}
+.process.pr-right .pr-media{order:2}
+.pr-media{position:sticky;top:var(--pr-top,20vh);display:grid;align-items:center}
+.pr-media>img{grid-area:1/1;justify-self:center;display:block;width:auto;max-width:100%;height:auto;max-height:var(--pr-img-h,70vh);border-radius:var(--pr-radius,0);box-shadow:0 4px 20px rgba(0,0,0,.08);opacity:0;transition:opacity .8s ease}
+.pr-big{grid-area:1/1;font-family:var(--pr-font,var(--heading-font-font-family));font-size:var(--pr-big-size,clamp(8rem,22vw,20rem));line-height:.85;letter-spacing:-.02em;color:var(--pr-num-color,currentColor);opacity:0;transition:opacity .8s ease;white-space:nowrap}
+.pr-media>img.on,.pr-big.on{opacity:1}
+.pr-text{display:flex;flex-direction:column;gap:var(--pr-step-gap,45vh);padding:var(--pr-pad,15vh) 0}
+.pr-step{position:relative;opacity:var(--pr-dim,.3);transition:opacity .6s ease}
+.pr-step.on{opacity:1}
+.pr-num{font-family:var(--pr-font,var(--heading-font-font-family));font-size:var(--pr-num-size,1rem);letter-spacing:.12em;line-height:1;margin-bottom:.8em;color:var(--pr-num-color,currentColor)}
+.pr-title{font-family:var(--pr-font,var(--heading-font-font-family));font-size:var(--pr-title-size,clamp(2.4rem,4.5vw,4.2rem));line-height:1.05;margin:0 0 .45em!important;color:var(--pr-title-color,currentColor)}
+.pr-desc{font-family:var(--body-font-font-family);font-size:var(--pr-text-size,1rem);max-width:32em;margin:0!important;line-height:1.6;color:var(--pr-text-color,currentColor)}
+.pr-mbig,.pr-mimg,.pr-mstk{display:none}
+/* stickers */
+.pr-stk,.pr-mstk{position:absolute;height:auto;pointer-events:none;z-index:3;opacity:0;
+  transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(0);
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1) var(--d,0s),opacity .25s ease var(--d,0s)}
+.pr-stk{width:var(--pr-stk,9vw)}
+.pr-stk.on{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1)}
+@media(max-width:767px){
+  .process{display:block}
+  .pr-media{display:none}
+  .pr-text{gap:56px;padding:0}
+  .pr-step,.pr-step.on{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+  .pr-step.in{opacity:1;transform:none}
+  .pr-mbig{display:block;font-family:var(--pr-font,var(--heading-font-font-family));font-size:var(--pr-big-size-mobile,7rem);line-height:.85;margin-bottom:16px;color:var(--pr-num-color,currentColor)}
+  .pr-mimg{display:block;width:100%;height:auto;border-radius:var(--pr-radius,0);margin-bottom:20px}
+  .pr-title{font-size:var(--pr-title-size-mobile,2.2rem)}
+  .pr-mstk{display:block;width:var(--pr-stk-mobile,24vw)}
+  .pr-step.in .pr-mstk{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1)}
+}
