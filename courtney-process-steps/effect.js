@@ -18,7 +18,7 @@
     let items=j.items||[];if((ds.order||'oldest')==='oldest')items.reverse();if(+ds.max)items=items.slice(0,+ds.max);
     if(!items.length)return;
     const nums=(ds.media||'numbers')==='numbers',imgs=!nums&&ds.media!=='off'&&items.some(i=>i.assetUrl);
-    const STK=ds.stickers!=='off',SPREAD=parseFloat(ds.stickerSpread)||1,TILT=parseFloat(ds.stickerTilt)||14;
+    const STK=ds.stickers!=='off',SPREAD=parseFloat(ds.stickerSpread)||1,TILT=parseFloat(ds.stickerTilt)||22;
     el.classList.toggle('pr-noimg',!imgs&&!nums);el.classList.toggle('pr-right',ds.side==='right');
     const media=document.createElement('div'),text=document.createElement('div');media.className='pr-media';text.className='pr-text';
     const stk=[];
@@ -36,12 +36,12 @@
       const list=STK?bodyImgs(it.body):[];
       if(STK&&!list.length&&nums&&it.assetUrl)list.push(it.assetUrl.split('?')[0]);
       stk[i]=list.map((u,k)=>{
-        const r=v=>rnd(i*31+k*7+v),c=list.length,a=(k/c)*Math.PI*2+r(1)*.8-Math.PI/2;
-        const im=new Image();im.src=u+'?format=750w';im.alt='';im.className='pr-stk';
-        im.style.left=(50+Math.cos(a)*(46+r(2)*14)*SPREAD)+'%';im.style.top=(50+Math.sin(a)*(58+r(3)*14)*SPREAD)+'%';
-        im.style.setProperty('--r',((r(4)*2-1)*TILT).toFixed(1)+'deg');im.style.setProperty('--d',(k*.09)+'s');
+        const r=v=>rnd(i*131+k*17+v);
+        const im=new Image();im.src=u+'?format=500w';im.alt='';im.className='pr-stk';
+        im.style.setProperty('--r',((r(4)*2-1)*TILT).toFixed(1)+'deg');im.style.setProperty('--s',(.7+r(5)*.6).toFixed(2));
         media.append(im);
-        if(k<2){const m=im.cloneNode();m.className='pr-mstk';m.style.left=(k?18:82)+'%';m.style.top=(k?'62%':'14%');s.append(m)}
+        if(k<3){const m=im.cloneNode();m.className='pr-mstk';m.style.left=(58+r(6)*36)+'%';m.style.top=(k*9+r(7)*8)+'%';
+          m.style.setProperty('--d',(k*.15)+'s');s.append(m)}
         return im;
       });
       text.append(s);
@@ -53,16 +53,29 @@
     /* centre the number in the screen, below the header */
     function centre(){const hd=document.querySelector('#header'),hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0;
       media.style.setProperty('--pr-top',Math.max(hb,hb+(innerHeight-hb-media.offsetHeight)/2)+'px')}
+    const place=()=>{const big=media.querySelector('.pr-big,.pr-media>img:not(.pr-stk)');if(!big)return;
+      const W=media.offsetWidth,H=media.offsetHeight,b=big.getBoundingClientRect(),m=media.getBoundingClientRect();
+      const bx=b.left-m.left,by=b.top-m.top,bw=b.width,bh=b.height,pad=W*.04;
+      stk.forEach((l,i)=>{const done=[];l.forEach((im,k)=>{
+        const sz=im.offsetWidth||W*.12;let x=0,y=0;
+        for(let t=0;t<60;t++){const r=v=>rnd(i*977+k*61+t*13+v);
+          x=-W*.12*SPREAD+r(1)*W*(1+.2*SPREAD);y=-H*.4*SPREAD+r(2)*H*(1+.8*SPREAD);
+          const inNum=x>bx-pad-sz/2&&x<bx+bw+pad+sz/2&&y>by-pad-sz/2&&y<by+bh+pad+sz/2;
+          const close=done.some(([px,py])=>Math.hypot(px-x,py-y)<sz*1.3);
+          if(!inNum&&!close)break}
+        done.push([x,y]);im.style.left=x+'px';im.style.top=y+'px'})})};
     const steps=[...text.children],pics=[...media.querySelectorAll('.pr-big,.pr-media>img:not(.pr-stk)')];let cur=-1,raf=0;
-    const show=k=>{if(k===cur)return;cur=k;steps.forEach((s,i)=>s.classList.toggle('on',i===k));pics.forEach((p,i)=>p.classList.toggle('on',i===k));
-      stk.forEach((l,i)=>l.forEach(x=>x.classList.toggle('on',i===k)))};
+    const show=k=>{if(k===cur)return;cur=k;steps.forEach((s,i)=>s.classList.toggle('on',i===k));pics.forEach((p,i)=>p.classList.toggle('on',i===k))};
     const update=()=>{raf=0;const m=media.getBoundingClientRect();
       const line=(m.height?m.top+m.height*(parseFloat(ds.trigger)||.5):innerHeight/2);let best=0;
-      steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=line)best=i});show(best)};
-    centre();show(0);update();
-    if(document.fonts)document.fonts.ready.then(()=>{centre();update()});
+      steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=line)best=i});show(best);
+      const t0=steps[best].getBoundingClientRect().top,t1=steps[best+1]?steps[best+1].getBoundingClientRect().top:t0+steps[best].offsetHeight*1.5;
+      const p=Math.min(Math.max((line-t0)/Math.max(t1-t0,1),0),1);
+      stk.forEach((l,i)=>l.forEach((x,k)=>x.classList.toggle('on',i===best&&p>=k/Math.max(l.length,1)*.75)))};
+    centre();place();show(0);update();
+    if(document.fonts)document.fonts.ready.then(()=>{centre();place();update()});
     addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update)},{passive:true});
-    addEventListener('resize',()=>{centre();update()});addEventListener('load',()=>{centre();update()});
+    addEventListener('resize',()=>{centre();place();update()});addEventListener('load',()=>{centre();place();update()});
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});
     steps.forEach(s=>io.observe(s));
   });
