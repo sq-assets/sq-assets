@@ -12,7 +12,7 @@
     const rows=srcs.map(imgsOf).filter(l=>l.length);if(!rows.length)return;
     srcs.forEach(b=>b.classList.add('hr-src'));
     const dirs=(ds.directions||'left,right').split(',').map(s=>s.trim());
-    const set=(k,v)=>{if(v)el.style.setProperty(k,v)};
+    const set=(k,v)=>{if(v)el.style.setProperty(k,/^-?[\d.]+$/.test(v.trim())?v.trim()+'px':v)};
     set('--hr-gap',ds.gap);set('--hr-row-gap',ds.rowGap);set('--hr-radius',ds.radius);set('--hr-glow',ds.glowColor);set('--hr-glow-size',ds.glowSize);
     const TRAVEL=parseFloat(ds.travel)||40;
     /* build a set of rows into a host */
@@ -44,7 +44,7 @@
     const lb=document.createElement('div');lb.className='hr-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo');
     lb.style.setProperty('--hr-bg',bg);lb.style.setProperty('--hr-ink',ds.closeColor||getComputedStyle(txt).color);
     ['--hr-radius','--hr-gap','--hr-row-gap','--hr-glow','--hr-glow-size'].forEach(k=>{const v=el.style.getPropertyValue(k);if(v)lb.style.setProperty(k,v)});
-    if(ds.closeSize)lb.style.setProperty('--hr-close-w',ds.closeSize);if(ds.speed)lb.style.setProperty('--hr-speed',ds.speed);
+    if(ds.closeSize)lb.style.setProperty('--hr-close-w',/^[\d.]+$/.test(ds.closeSize)?ds.closeSize+'px':ds.closeSize);if(ds.speed)lb.style.setProperty('--hr-speed',ds.speed);
     lb.innerHTML='<div class="hr-hero"><img alt="" draggable="false"></div><a class="hr-close" href="#" aria-label="Close"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="'+HEART+'"/></svg><span></span></a>';
     lb.querySelector('.hr-close span').textContent=ds.closeText||'Close';
     const hero=lb.querySelector('.hr-hero img');document.body.append(lb);
