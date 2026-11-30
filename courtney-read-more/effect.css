@@ -45,6 +45,12 @@ a.rm-heart-btn::before{content:"";position:absolute;inset:0;z-index:-1;backgroun
 a.rm-heart-btn{filter:drop-shadow(0 0 0 transparent);transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s ease}
 a.rm-heart-btn:hover,a.rm-heart-btn:focus-visible{transform:scale(1.08) rotate(-4deg);
   filter:drop-shadow(0 0 var(--rm-glow-size,14px) var(--rm-glow,transparent)) drop-shadow(0 0 calc(var(--rm-glow-size,14px)*2) var(--rm-glow,transparent))}
-/* close heart, added to the top of the opened section */
-a.rm-close{position:absolute;top:var(--rm-close-top,24px);right:max(3vw,16px);z-index:20;width:var(--rm-close-w,96px)!important;font-size:13px;text-decoration:none}
+/* close heart: an outline in the section's text colour, added to the top of the opened section */
+a.rm-close{position:absolute;top:var(--rm-close-top,24px);right:max(3vw,16px);z-index:20;display:block;width:var(--rm-close-w,64px);aspect-ratio:10/9;
+  color:var(--rm-close-color,currentColor)!important;text-decoration:none!important;transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s ease}
+a.rm-close svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+a.rm-close path{fill:none;stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke}
+a.rm-close span{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:var(--rm-close-font,11px);line-height:1;letter-spacing:.04em;white-space:nowrap}
+a.rm-close:hover,a.rm-close:focus-visible{transform:scale(1.1) rotate(-4deg);
+  filter:drop-shadow(0 0 var(--rm-glow-size,14px) var(--rm-glow,transparent)) drop-shadow(0 0 calc(var(--rm-glow-size,14px)*2) var(--rm-glow,transparent))}
 body.sqs-edit-mode-active a.rm-close{display:none!important}

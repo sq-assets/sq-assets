@@ -7,7 +7,7 @@
     document.querySelectorAll('.read-more-section[data-more]').forEach(m=>{
       const s=m.closest('.page-section');if(!s)return;const n=m.dataset.more.trim();
       const g=groups[n]=groups[n]||{secs:[],less:'Read less'};g.secs.push(s);s.classList.add('rm-sec');
-      if(m.dataset.less)g.less=m.dataset.less;if(m.dataset.button)g.button=m.dataset;if(m.dataset.zoomColor)g.zoomColor=m.dataset.zoomColor;if(m.dataset.close)g.close=m.dataset.close;if(m.dataset.closeText)g.closeText=m.dataset.closeText;
+      if(m.dataset.less)g.less=m.dataset.less;if(m.dataset.button)g.button=m.dataset;if(m.dataset.zoomColor)g.zoomColor=m.dataset.zoomColor;if(m.dataset.close)g.close=m.dataset.close;if(m.dataset.closeText)g.closeText=m.dataset.closeText;if(m.dataset.closeSize)g.closeSize=m.dataset.closeSize;if(m.dataset.closeColor)g.closeColor=m.dataset.closeColor;
       if(!g.button&&(m.dataset.glowColor||m.dataset.heartColor))g.button=m.dataset;
       s.dataset.rmReveal=(m.dataset.reveal||'slide').toLowerCase();
       s.querySelectorAll('.fe-block').forEach((b,i)=>b.style.setProperty('--rm-i',i));
@@ -69,9 +69,12 @@
         if(b.glowColor)a.style.setProperty('--rm-glow',b.glowColor);if(b.glowSize)a.style.setProperty('--rm-glow-size',b.glowSize)})});
     /* heart zoom areas get a Close heart on the section itself */
     Object.keys(groups).forEach(n=>{const g=groups[n],s0=g.secs[0];if(s0.dataset.rmReveal!=='heart'||g.close==='off')return;
-      g.keep=1;const c=document.createElement('a');c.href='#more-'+n;c.className='rm-close rm-heart-btn';c.textContent=g.closeText||'Close';
-      c.setAttribute('aria-label','Close');const b=g.button||{};
-      c.style.setProperty('--rm-heart-color',b.heartColor||'currentColor');if(b.heartText)c.style.setProperty('--rm-heart-text',b.heartText);
+      g.keep=1;const c=document.createElement('a');c.href='#more-'+n;c.className='rm-close';c.setAttribute('aria-label',g.closeText||'Close');
+      c.innerHTML='<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88 C20 66 4 50 4 30 C4 15 16 4 30 4 C39 4 46 9 50 17 C54 9 61 4 70 4 C84 4 96 15 96 30 C96 50 80 66 50 88Z"/></svg><span></span>';
+      c.querySelector('span').textContent=g.closeText||'Close';const b=g.button||{};
+      const txt=s0.querySelector('.fe-block p, .fe-block h1, .fe-block h2, .fe-block h3, .fe-block h4')||s0;
+      c.style.setProperty('--rm-close-color',g.closeColor||getComputedStyle(txt).color);
+      if(g.closeSize)c.style.setProperty('--rm-close-w',g.closeSize);
       if(b.glowColor)c.style.setProperty('--rm-glow',b.glowColor);if(b.glowSize)c.style.setProperty('--rm-glow-size',b.glowSize);
       s0.append(c);
       const top=()=>c.style.setProperty('--rm-close-top',(Math.max(24,(document.querySelector('#header')||{offsetHeight:0}).offsetHeight+16))+'px');
