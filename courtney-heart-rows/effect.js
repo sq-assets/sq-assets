@@ -22,7 +22,7 @@
       '--hr-hover-color':ds.hoverColor,'--hr-hover-text':ds.hoverTextColor,'--hr-hover-size':px(ds.hoverSize),'--hr-hover-font':px(ds.hoverFontSize),
       '--hr-close-color':ds.closeColor,'--hr-close-text':ds.closeTextColor,'--hr-close-w':px(ds.closeSize),'--hr-speed':ds.speed,'--hr-fit':ds.fit,'--hr-hero-gap':px(ds.heroGap),'--hr-ring':ds.ringColor};
     const apply=t=>Object.entries(vars).forEach(([k,v])=>{if(v)t.style.setProperty(k,v)});apply(el);
-    const HOVER=ds.hover!=='off',HTEXT=ds.hoverText||'View',PACE=parseFloat(ds.pace)||1;
+    const ROWS=Math.min(100,Math.max(20,parseFloat(ds.rowsHeight)||70)),HOVER=ds.hover!=='off',HTEXT=ds.hoverText||'View',PACE=parseFloat(ds.pace)||1;
     /* rows */
     const build=host=>{const wrap=document.createElement('div');wrap.className='hr-wrap';
       const rs=rows.map((list,i)=>{const r=document.createElement('div');r.className='hr-row';const t=document.createElement('div');t.className='hr-track';
@@ -47,7 +47,8 @@
       const w0=page.wrap;
       if(mode()==='screen'){const hd=document.querySelector('#header'),hb=hd?hd.offsetHeight:0,pad=parseFloat(ds.screenGap||24);
         sec.style.minHeight=innerHeight+'px';const off=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;
-        w0.style.top=(hb+pad-off)+'px';w0.style.bottom='auto';w0.style.height=Math.max(160,innerHeight-hb-pad*2)+'px'}
+        let h=innerHeight*ROWS/100,t=(innerHeight-h)/2;if(t<hb+pad){t=hb+pad;h=Math.min(h,innerHeight-t-pad)}
+        w0.style.top=(t-off)+'px';w0.style.bottom='auto';w0.style.height=Math.max(160,h)+'px'}
       else{sec.style.minHeight='';w0.style.top=w0.style.bottom=w0.style.height=''}
       for(let p=el.parentElement;p&&p!==sec;p=p.parentElement)imp(p,'overflow','visible');imp(sec,'overflow-x','clip');
       const w=page.wrap;w.style.width=document.documentElement.clientWidth+'px';w.style.marginLeft='0';w.style.marginLeft=-w.getBoundingClientRect().left+'px'};
@@ -67,8 +68,9 @@
     lb.querySelector('.hr-close span').textContent=ds.closeText||'Close';
     const hero=lb.querySelector('.hr-hero img'),inscene=lb.querySelector('.hr-inscene');document.body.append(lb);
     const inner=build(inscene);
-    const sizeInner=()=>{measure(inner);inscene.style.height=(innerHeight*.85+D(inner)*PACE)+'px'};
-    const innerP=()=>{const r=inscene.getBoundingClientRect(),run=inscene.offsetHeight-innerHeight*.85,top=innerHeight*.15;return run>0?clamp((top-r.top)/run):0};
+    lb.style.setProperty('--hr-lb-h',ROWS+'vh');lb.style.setProperty('--hr-lb-top',((100-ROWS)/2)+'vh');
+    const sizeInner=()=>{measure(inner);inscene.style.height=(innerHeight*(ROWS+(100-ROWS)/2)/100+D(inner)*PACE)+'px'};
+    const innerP=()=>{const r=inscene.getBoundingClientRect(),top=Math.max(innerHeight*(100-ROWS)/200,0),run=inscene.offsetHeight-innerHeight*ROWS/100-top;return run>0?clamp((top-r.top)/run):0};
     /* motion */
     let raf=0;const sets=[page,inner];
     const tick=()=>{let more=0;sets.forEach(s=>s.rs.forEach(r=>{r.x+=(r.tx-r.x)*.14;if(Math.abs(r.tx-r.x)>.3)more=1;else r.x=r.tx;
