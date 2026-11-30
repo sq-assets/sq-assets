@@ -4,7 +4,9 @@
   const HEART='M50 88 C20 66 4 50 4 30 C4 15 16 4 30 4 C39 4 46 9 50 17 C54 9 61 4 70 4 C84 4 96 15 96 30 C96 50 80 66 50 88Z';
   const SVG='<svg viewBox="0 0 100 90" aria-hidden="true"><path d="'+HEART+'"/></svg>';
   const clean=u=>(u||'').split('?')[0];
-  const imgsOf=b=>[...new Set([...b.querySelectorAll('img')].map(i=>clean(i.getAttribute('data-src')||i.getAttribute('data-image')||i.currentSrc||i.src)).filter(u=>/^https?:\/\//.test(u)))];
+  const imgsOf=b=>{const seen=new Set();return [...b.querySelectorAll('img')].map(i=>({u:clean(i.getAttribute('data-src')||i.getAttribute('data-image')||i.currentSrc||i.src),
+    fp:(i.getAttribute('data-image-focal-point')||'0.5,0.5').split(',').map(Number),dim:(i.getAttribute('data-image-dimensions')||'').split('x').map(Number)}))
+    .filter(x=>/^https?:\/\//.test(x.u)&&!seen.has(x.u)&&seen.add(x.u))};
   const solid=c=>c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c);
   const px=v=>v&&/^-?[\d.]+$/.test(v.trim())?v.trim()+'px':v;
   const clamp=x=>Math.min(Math.max(x,0),1);
@@ -18,7 +20,7 @@
     const dirs=(ds.directions||'left,right').split(',').map(s=>s.trim());
     const vars={'--hr-gap':px(ds.gap),'--hr-row-gap':px(ds.rowGap),'--hr-radius':px(ds.radius),'--hr-glow':ds.glowColor||'#ff62c2','--hr-glow-size':px(ds.glowSize),
       '--hr-hover-color':ds.hoverColor,'--hr-hover-text':ds.hoverTextColor,'--hr-hover-size':px(ds.hoverSize),'--hr-hover-font':px(ds.hoverFontSize),
-      '--hr-close-color':ds.closeColor,'--hr-close-text':ds.closeTextColor,'--hr-close-w':px(ds.closeSize),'--hr-speed':ds.speed,'--hr-fit':ds.fit,'--hr-ring':ds.ringColor};
+      '--hr-close-color':ds.closeColor,'--hr-close-text':ds.closeTextColor,'--hr-close-w':px(ds.closeSize),'--hr-speed':ds.speed,'--hr-fit':ds.fit,'--hr-hero-gap':px(ds.heroGap),'--hr-ring':ds.ringColor};
     const apply=t=>Object.entries(vars).forEach(([k,v])=>{if(v)t.style.setProperty(k,v)});apply(el);
     const HOVER=ds.hover!=='off',HTEXT=ds.hoverText||'View',PACE=parseFloat(ds.pace)||1;
     /* rows */
@@ -27,8 +29,9 @@
         r.append(t);wrap.append(r);return{r,t,list,dir:dirs[i%dirs.length]||'left',x:0,tx:0,d:0}});
       host.append(wrap);return{wrap,rs}};
     const fill=(set,onload)=>set.rs.forEach(row=>{row.t.innerHTML='';
-      const add=u=>{const it=document.createElement('div');it.className='hr-item';it.tabIndex=0;it.setAttribute('role','button');it.setAttribute('aria-label','Open photo');it.dataset.full=u;
-        const im=new Image();im.alt='';im.draggable=false;im.decoding='async';im.onload=onload;im.src=u+'?format=750w';it.append(im);
+      const add=({u,fp,dim})=>{const it=document.createElement('div');it.className='hr-item';it.tabIndex=0;it.setAttribute('role','button');it.setAttribute('aria-label','Open photo');it.dataset.full=u;
+        it.dataset.fp=(isFinite(fp[0])?fp[0]:.5)*100+'% '+(isFinite(fp[1])?fp[1]:.5)*100+'%';
+        const im=new Image();im.alt='';im.draggable=false;im.decoding='async';im.onload=onload;if(dim[0]&&dim[1])im.style.aspectRatio=dim[0]+'/'+dim[1];im.style.objectPosition=it.dataset.fp;im.src=u+'?format=750w';it.append(im);
         if(HOVER){const b=document.createElement('span');b.className='hr-badge';b.innerHTML=SVG+'<span></span>';b.lastChild.textContent=HTEXT;it.append(b)}
         row.t.append(it)};
       row.list.forEach(add)});
@@ -79,7 +82,7 @@
     const ring=(v,back)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 90');s.setAttribute('preserveAspectRatio','none');
       s.setAttribute('class','hr-ring'+(back?' closing':''));s.innerHTML='<path d="'+HEART+'"/>';v.forEach(([k,x])=>s.style.setProperty(k,x));apply(s);
       document.body.append(s);s.addEventListener('animationend',()=>s.remove(),{once:true});setTimeout(()=>s.remove(),2500)};
-    const show=(it,smooth,first)=>{const u=it.dataset.full,thumb=it.querySelector('img');
+    const show=(it,smooth,first)=>{const u=it.dataset.full,thumb=it.querySelector('img');hero.style.objectPosition=it.dataset.fp||'50% 50%';
       if(first)hero.src=thumb.currentSrc||thumb.src;else hero.classList.add('hr-out');
       const pre=new Image();pre.onload=()=>{hero.src=pre.src;hero.classList.remove('hr-out')};pre.src=u+'?format=2500w';
       lb.scrollTo({top:0,behavior:smooth?'smooth':'instant'})};

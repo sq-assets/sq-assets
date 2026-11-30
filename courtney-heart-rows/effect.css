@@ -40,8 +40,8 @@ html.hr-lock,html.hr-lock body{overflow:hidden!important}
 .hr-hero{height:100vh;height:100svh;overflow:hidden}
 .hr-hero img{width:100%;height:100%;display:block;object-fit:var(--hr-fit,cover);transition:opacity .4s ease;-webkit-user-drag:none;user-select:none}
 .hr-hero img.hr-out{opacity:0}
-.hr-lb .hr-inscene{position:relative}
-.hr-lb .hr-wrap{position:sticky;top:15vh;bottom:auto;height:70vh;width:100%;margin-bottom:15vh}
+.hr-lb .hr-inscene{position:relative;margin-top:var(--hr-hero-gap,24px)}
+.hr-lb .hr-wrap{position:sticky;top:max(15vh,var(--hr-hero-gap,24px));bottom:auto;height:70vh;width:100%;margin-bottom:15vh}
 .hr-close{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;position:fixed;top:20px;right:max(3vw,16px);z-index:2;display:block;width:var(--hr-close-w,64px);aspect-ratio:10/9;
   color:var(--hr-close-text,#fff);text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s ease}
 .hr-close path{fill:var(--hr-close-color,#ff62c2)}
