@@ -50,5 +50,5 @@
 .ddg-gallery .ddg-arrow::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--arrow-heart,#ff62c2);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C20 66 4 50 4 30 C4 15 16 4 30 4 C39 4 46 9 50 17 C54 9 61 4 70 4 C84 4 96 15 96 30 C96 50 80 66 50 88Z'/%3E%3C/svg%3E") center/contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C20 66 4 50 4 30 C4 15 16 4 30 4 C39 4 46 9 50 17 C54 9 61 4 70 4 C84 4 96 15 96 30 C96 50 80 66 50 88Z'/%3E%3C/svg%3E") center/contain no-repeat}
-.ddg-gallery .ddg-arrow{isolation:isolate}
+.ddg-gallery .ddg-arrow{isolation:isolate;z-index:1000!important}
 .ddg-gallery .ddg-arrow svg{position:relative;width:calc(var(--arrow-size,76px)*.36)!important;height:calc(var(--arrow-size,76px)*.36)!important;margin-top:calc(var(--arrow-size,76px)*-.08);stroke-width:2.6}
