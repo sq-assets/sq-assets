@@ -42,7 +42,13 @@
     const imp=(e,p,v)=>e.style.setProperty(p,v,'important');
     const scene=document.createElement('div');scene.className='hr-scene';let stickTop=0;
     const D=set=>Math.max(0,...set.rs.map(r=>r.d));
+    const mode=()=>((innerWidth<768?ds.heightMobile||ds.height:ds.height)||'block').trim();
     const fit=()=>{const fe=el.closest('.fe-block');if(fe)el.style.height=fe.offsetHeight+'px';
+      const w0=page.wrap;
+      if(mode()==='screen'){const hd=document.querySelector('#header'),hb=hd?hd.offsetHeight:0,pad=parseFloat(ds.screenGap||24);
+        sec.style.minHeight=innerHeight+'px';const off=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;
+        w0.style.top=(hb+pad-off)+'px';w0.style.bottom='auto';w0.style.height=Math.max(160,innerHeight-hb-pad*2)+'px'}
+      else{sec.style.minHeight='';w0.style.top=w0.style.bottom=w0.style.height=''}
       for(let p=el.parentElement;p&&p!==sec;p=p.parentElement)imp(p,'overflow','visible');imp(sec,'overflow-x','clip');
       const w=page.wrap;w.style.width=document.documentElement.clientWidth+'px';w.style.marginLeft='0';w.style.marginLeft=-w.getBoundingClientRect().left+'px'};
     const pin=()=>{const want=!edit();
@@ -50,7 +56,7 @@
       else if(!want&&scene.isConnected){scene.replaceWith(sec);sec.classList.remove('hr-sec')}
       if(!scene.isConnected){sec.style.top='';return}
       const H=innerHeight,sh=sec.offsetHeight,off=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;
-      stickTop=sh<=H?0:Math.min(0,Math.max(H-sh,H/2-off-el.offsetHeight/2));sec.style.top=stickTop+'px';
+      stickTop=sh<=H||mode()==='screen'?0:Math.min(0,Math.max(H-sh,H/2-off-el.offsetHeight/2));sec.style.top=stickTop+'px';
       scene.style.height=(sh+D(page)*PACE)+'px'};
     const pageP=()=>{if(!scene.isConnected)return 0;const r=scene.getBoundingClientRect(),run=scene.offsetHeight-sec.offsetHeight;return run>0?clamp((stickTop-r.top)/run):0};
     /* full-screen view */
