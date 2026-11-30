@@ -23,7 +23,13 @@
       if(now){s.style.height='0px';s.classList.add('rm-closed');return}s.offsetHeight;s.style.height='0px';
       const end=e=>{if(e.target!==s||e.propertyName!=='height')return;s.removeEventListener('transitionend',end);if(!s.classList.contains('rm-open'))s.classList.add('rm-closed')};
       s.addEventListener('transitionend',end)};
-    const open=s=>{s.classList.remove('rm-closed');s.classList.add('rm-open');s.style.height=s.scrollHeight+'px';
+    const open=(s,a)=>{s.classList.remove('rm-closed','rm-done');
+      if(s.dataset.rmReveal==='heart'){const W=s.offsetWidth,H=s.scrollHeight,sr=s.getBoundingClientRect(),r=a&&a.getBoundingClientRect();
+        const hx=r?r.left+r.width/2-sr.left:W/2,hy=r?r.top+r.height/2-sr.top:H/2;
+        const far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-hx,y-hy)));
+        s.style.setProperty('--hx',hx+'px');s.style.setProperty('--hy',hy+'px');s.style.setProperty('--hs0',(r?Math.max(r.width,r.height)*.9:0)+'px');s.style.setProperty('--hs',Math.round(far*2.7)+'px');
+        const fin=e=>{if(e.target!==s||e.animationName!=='rmHeart')return;s.removeEventListener('animationend',fin);s.classList.add('rm-done')};s.addEventListener('animationend',fin)}
+      s.classList.add('rm-open');s.style.height=s.scrollHeight+'px';
       const done=e=>{if(e.target!==s||e.propertyName!=='height')return;s.removeEventListener('transitionend',done);
         if(s.classList.contains('rm-open'))s.style.height='auto';dispatchEvent(new Event('resize'))};
       s.addEventListener('transitionend',done)};
@@ -53,8 +59,8 @@
         requestAnimationFrame(()=>{g.secs.forEach(s=>s.classList.remove('rm-instant'));z.remove();
           const c0=heartC(btn,c1);zoom(btn,c0,c1,1)})},500)};
     const set=(n,o,scroll,a)=>{if(busy)return;
-      if(a&&groups[n].secs[0].dataset.rmReveal==='heart'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){o?zoomOpen(n,a):zoomClose(n,a);return}state[n]=o;const g=groups[n];
-      g.secs.forEach(s=>o?open(s):shut(s));label(n,o);
+      if(a&&groups[n].secs[0].dataset.rmReveal==='zoom'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){o?zoomOpen(n,a):zoomClose(n,a);return}state[n]=o;const g=groups[n];
+      g.secs.forEach(s=>o?open(s,a):shut(s));label(n,o);
       if(scroll&&o)setTimeout(()=>scrollTo({top:g.secs[0].getBoundingClientRect().top+scrollY-hb(),behavior:'smooth'}),120);
       if(!o){const prev=g.secs[0].previousElementSibling;const r=prev&&prev.getBoundingClientRect();
         if(r&&r.bottom<hb())scrollTo({top:r.top+scrollY-hb(),behavior:'smooth'})}};
@@ -69,7 +75,7 @@
         if(b.glowColor)a.style.setProperty('--rm-glow',b.glowColor);if(b.glowSize)a.style.setProperty('--rm-glow-size',b.glowSize);
         if(b.buttonMotion==='throb')a.classList.add('rm-throb')})});
     /* heart zoom areas get a Close heart on the section itself */
-    Object.keys(groups).forEach(n=>{const g=groups[n],s0=g.secs[0];if(s0.dataset.rmReveal!=='heart'||g.close==='off')return;
+    Object.keys(groups).forEach(n=>{const g=groups[n],s0=g.secs[0];if(!/^(heart|zoom)$/.test(s0.dataset.rmReveal)||g.close==='off')return;
       g.keep=1;const c=document.createElement('a');c.href='#more-'+n;c.className='rm-close';c.setAttribute('aria-label',g.closeText||'Close');
       c.innerHTML='<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88 C20 66 4 50 4 30 C4 15 16 4 30 4 C39 4 46 9 50 17 C54 9 61 4 70 4 C84 4 96 15 96 30 C96 50 80 66 50 88Z"/></svg><span></span>';
       c.querySelector('span').textContent=g.closeText||'Close';const b=g.button||{};

@@ -9,7 +9,13 @@ html.rm-live .rm-sec.rm-closed{padding-top:0!important;padding-bottom:0!importan
 body.sqs-edit-mode-active .read-more-section{display:block;padding:8px 12px;border:1px dashed currentColor;font:600 11px/1.3 sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 body.sqs-edit-mode-active .read-more-section::before{content:"Read more section: " attr(data-more) " (hidden until its button is clicked)"}
 
-/* reveal: heart zoom, the button grows into the new section */
+/* reveal: heart glide, the section glides open through a heart growing from the button */
+.rm-sec[data-rm-reveal=heart].rm-open{-webkit-mask:var(--rm-heart) no-repeat;mask:var(--rm-heart) no-repeat;animation:rmHeart var(--rm-heart-speed,1.6s) cubic-bezier(.55,0,.25,1) forwards}
+@keyframes rmHeart{
+  from{-webkit-mask-size:var(--hs0,0px) auto;mask-size:var(--hs0,0px) auto;-webkit-mask-position:calc(var(--hx) - var(--hs0,0px)/2) calc(var(--hy) - var(--hs0,0px)*.45);mask-position:calc(var(--hx) - var(--hs0,0px)/2) calc(var(--hy) - var(--hs0,0px)*.45)}
+  to{-webkit-mask-size:var(--hs) auto;mask-size:var(--hs) auto;-webkit-mask-position:calc(var(--hx) - var(--hs)/2) calc(var(--hy) - var(--hs)*.45);mask-position:calc(var(--hx) - var(--hs)/2) calc(var(--hy) - var(--hs)*.45)}}
+.rm-sec.rm-done{-webkit-mask:none!important;mask:none!important;animation:none!important}
+/* reveal: heart zoom (data-reveal="zoom"), the button grows into the new section */
 .rm-zoom{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:var(--c1);
   -webkit-mask:var(--rm-heart) no-repeat;mask:var(--rm-heart) no-repeat;transition:opacity .5s ease;
   animation:rmZoom var(--rm-zoom-speed,1.1s) cubic-bezier(.6,0,.25,1) forwards}
