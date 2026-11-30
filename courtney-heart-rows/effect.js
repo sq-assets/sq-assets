@@ -44,12 +44,26 @@
     const D=set=>Math.max(0,...set.rs.map(r=>r.d));
     const mode=()=>((innerWidth<768?ds.heightMobile||ds.height:ds.height)||'block').trim();
     /* optional heading above the rows */
-    const TITLE=(ds.title||'').trim();let title=null;
-    if(TITLE){title=document.createElement('h2');title.className='hr-title';title.textContent=TITLE;el.append(title);
-      const tv={'--hr-title-color':ds.titleColor,'--hr-title-size':px(ds.titleSize),'--hr-title-size-m':px(ds.titleSizeMobile),'--hr-title-align':ds.titleAlign,'--hr-title-case':ds.titleCase};
-      Object.entries(tv).forEach(([k,v])=>{if(v)el.style.setProperty(k,v)});
-      if(ds.titleFont){el.style.setProperty('--hr-title-font','"'+ds.titleFont+'"');
-        if(ds.titleFontUrl&&window.FontFace)new FontFace(ds.titleFont,'url("'+ds.titleFontUrl+'")').load().then(f=>{document.fonts.add(f);refresh()}).catch(()=>{})}}
+    const TITLE=(ds.title||'').trim();let title=null,head=null;
+    if(TITLE==='section'){/* use the real heading from a text block in this section (keeps the H2 for SEO) */
+      const h=[...sec.querySelectorAll('.fe-block h1,.fe-block h2,.fe-block h3,.fe-block h4')].find(x=>!el.contains(x));
+      if(h&&!edit()){title=document.createElement('div');title.className='hr-title hr-title-real';const fb=h.closest('.fe-block');title.append(h);head=h;
+        if(fb)fb.classList.add('hr-src');el.append(title)}}
+    else if(TITLE){title=document.createElement('h2');title.className='hr-title';title.textContent=TITLE;head=title;el.append(title)}
+    if(title){const tv={'--hr-title-color':ds.titleColor,'--hr-title-size':px(ds.titleSize),'--hr-title-size-m':px(ds.titleSizeMobile),'--hr-title-align':ds.titleAlign,'--hr-title-case':ds.titleCase};
+      Object.entries(tv).forEach(([k,v])=>{if(v&&v!=='fill')el.style.setProperty(k,v)});
+      if(ds.titleColor)title.classList.add('hr-t-color');
+      if(ds.titleFont){title.classList.add('hr-t-font');el.style.setProperty('--hr-title-font','"'+ds.titleFont+'"');
+        if(ds.titleFontUrl&&window.FontFace)new FontFace(ds.titleFont,'url("'+ds.titleFontUrl+'")').load().then(f=>{document.fonts.add(f);refresh()}).catch(()=>{})}
+      if(document.fonts)document.fonts.ready.then(()=>refresh())}
+    /* fill: scale the heading to span the full width */
+    const fillTitle=()=>{if(!title)return;const want=(innerWidth<768?ds.titleSizeMobile||ds.titleSize:ds.titleSize)||'';
+      if(want.trim()!=='fill'){head.style.removeProperty('white-space');if(want&&title.classList.contains('hr-title-real'))head.style.setProperty('font-size',px(want),'important');else head.style.removeProperty('font-size');return}
+      head.style.setProperty('white-space','nowrap','important');head.style.setProperty('font-size','100px','important');
+      const r=document.createRange();r.selectNodeContents(head);const tw=r.getBoundingClientRect().width,cs=getComputedStyle(title);
+      const avail=title.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+      if(tw>0)head.style.setProperty('font-size',(100*avail/tw*.98).toFixed(2)+'px','important')};
+    const sizeTitle=()=>{title.style.width=document.documentElement.clientWidth+'px';title.style.marginLeft='0';title.style.marginLeft=-title.getBoundingClientRect().left+'px';fillTitle()};
     const TGAP=parseFloat(ds.titleGap||24);
     const fit=()=>{const fe=el.closest('.fe-block');if(fe)el.style.height=fe.offsetHeight+'px';
       const w0=page.wrap;
@@ -57,13 +71,12 @@
       const off=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;
       if(mode()==='screen'){const hd=document.querySelector('#header'),hb=hd?hd.offsetHeight:0,pad=parseFloat(ds.screenGap||24);
         sec.style.minHeight='';sec.style.height=innerHeight+'px';sec.style.setProperty('overflow','clip','important');
-        let tTop=hb+pad,th=0;if(title){title.style.top=(tTop-off)+'px';th=title.offsetHeight+TGAP}
+        let tTop=hb+pad,th=0;if(title){sizeTitle();title.style.top=(tTop-off)+'px';th=title.offsetHeight+TGAP}
         let h=innerHeight*ROWS/100,t=(innerHeight-h)/2;const minTop=tTop+th;if(t<minTop){t=minTop;h=Math.min(h,innerHeight-t-pad)}
         w0.style.top=(t-off)+'px';w0.style.bottom='auto';w0.style.height=Math.max(140,h)+'px'}
       else{sec.style.minHeight=sec.style.height='';sec.style.removeProperty('overflow');
-        if(title){title.style.top='0px';const th=title.offsetHeight+TGAP;w0.style.top=th+'px';w0.style.bottom='0px';w0.style.height=''}
+        if(title){sizeTitle();title.style.top='0px';const th=title.offsetHeight+TGAP;w0.style.top=th+'px';w0.style.bottom='0px';w0.style.height=''}
         else w0.style.top=w0.style.bottom=w0.style.height=''}
-      if(title){title.style.width=document.documentElement.clientWidth+'px';title.style.marginLeft='0';title.style.marginLeft=-title.getBoundingClientRect().left+'px'}
       for(let p=el.parentElement;p&&p!==sec;p=p.parentElement)imp(p,'overflow','visible');if(mode()!=='screen')imp(sec,'overflow-x','clip');
       const w=page.wrap;w.style.width=document.documentElement.clientWidth+'px';w.style.marginLeft='0';w.style.marginLeft=-w.getBoundingClientRect().left+'px'};
     const pin=()=>{const want=!edit();
