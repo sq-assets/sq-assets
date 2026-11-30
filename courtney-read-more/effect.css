@@ -3,6 +3,8 @@
 html.rm-live .rm-sec{overflow:hidden;transition:height var(--rm-speed,.8s) cubic-bezier(.6,0,.2,1)}
 html.rm-live .rm-sec>.content-wrapper{transition:opacity .6s ease .15s}
 html.rm-live .rm-sec:not(.rm-open)>.content-wrapper{opacity:0}
+/* fully closed: no Squarespace spacing left behind */
+html.rm-live .rm-sec.rm-closed{padding-top:0!important;padding-bottom:0!important;min-height:0!important;border:0!important;margin-top:0!important;margin-bottom:0!important}
 .read-more-section{display:none}
 body.sqs-edit-mode-active .read-more-section{display:block;padding:8px 12px;border:1px dashed currentColor;font:600 11px/1.3 sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 body.sqs-edit-mode-active .read-more-section::before{content:"Read more section: " attr(data-more) " (hidden until its button is clicked)"}
@@ -40,4 +42,9 @@ a.rm-heart-btn{position:relative!important;z-index:0;display:inline-grid!importa
   padding:0 16% 10%!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;
   color:var(--rm-heart-text,#fff)!important;text-align:center;line-height:1.2;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 a.rm-heart-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rm-heart-color,currentColor);-webkit-mask:var(--rm-heart) center/contain no-repeat;mask:var(--rm-heart) center/contain no-repeat}
-a.rm-heart-btn:hover,a.rm-heart-btn:focus-visible{transform:scale(1.08) rotate(-4deg)}
+a.rm-heart-btn{filter:drop-shadow(0 0 0 transparent);transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s ease}
+a.rm-heart-btn:hover,a.rm-heart-btn:focus-visible{transform:scale(1.08) rotate(-4deg);
+  filter:drop-shadow(0 0 var(--rm-glow-size,14px) var(--rm-glow,transparent)) drop-shadow(0 0 calc(var(--rm-glow-size,14px)*2) var(--rm-glow,transparent))}
+/* close heart, added to the top of the opened section */
+a.rm-close{position:absolute;top:var(--rm-close-top,24px);right:max(3vw,16px);z-index:20;width:var(--rm-close-w,96px)!important;font-size:13px;text-decoration:none}
+body.sqs-edit-mode-active a.rm-close{display:none!important}
