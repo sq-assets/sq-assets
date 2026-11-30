@@ -32,7 +32,7 @@
       const add=({u,fp,dim})=>{const it=document.createElement('div');it.className='hr-item';it.tabIndex=0;it.setAttribute('role','button');it.setAttribute('aria-label','Open photo');it.dataset.full=u;
         it.dataset.fp=(isFinite(fp[0])?fp[0]:.5)*100+'% '+(isFinite(fp[1])?fp[1]:.5)*100+'%';
         const im=new Image();im.alt='';im.draggable=false;im.decoding='async';im.onload=onload;if(dim[0]&&dim[1])im.style.aspectRatio=dim[0]+'/'+dim[1];im.style.objectPosition=it.dataset.fp;im.src=u+'?format=750w';it.append(im);
-        if(HOVER){const b=document.createElement('span');b.className='hr-badge';b.innerHTML=SVG+'<span></span>';b.lastChild.textContent=HTEXT;it.append(b)}
+        if(HOVER){const b=document.createElement('span');const plain=ds.hoverStyle==='button';b.className='hr-badge'+(plain?' hr-btn-badge':'');b.innerHTML=(plain?'':SVG)+'<span></span>';b.lastChild.textContent=HTEXT;it.append(b)}
         row.t.append(it)};
       row.list.forEach(add)});
     const measure=set=>set.rs.forEach(row=>{row.d=Math.max(0,row.t.scrollWidth-set.wrap.clientWidth)});
@@ -93,6 +93,7 @@
     lb.style.setProperty('--hr-bg',bg);apply(lb);
     lb.innerHTML='<div class="hr-hero"><img alt="" draggable="false"></div><div class="hr-inscene"></div><button type="button" class="hr-close" aria-label="Close">'+SVG+'<span></span></button>';
     lb.querySelector('.hr-close span').textContent=ds.closeText||'Close';
+    if(ds.closeStyle==='button')lb.querySelector('.hr-close').classList.add('hr-pill');
     const hero=lb.querySelector('.hr-hero img'),inscene=lb.querySelector('.hr-inscene');document.body.append(lb);
     const inner=build(inscene);
     lb.style.setProperty('--hr-lb-h',ROWS+'vh');lb.style.setProperty('--hr-lb-top',((100-ROWS)/2)+'vh');
@@ -134,7 +135,7 @@
     const MODE=(ds.open||'page').trim();
     const panel=document.createElement('div');panel.className='hr-panel';panel.style.setProperty('--hr-bg',bg);apply(panel);
     panel.innerHTML='<img alt="" draggable="false"><button type="button" class="hr-close" aria-label="Close">'+SVG+'<span></span></button>';
-    panel.querySelector('.hr-close span').textContent=ds.closeText||'Close';
+    panel.querySelector('.hr-close span').textContent=ds.closeText||'Close';if(ds.closeStyle==='button')panel.querySelector('.hr-close').classList.add('hr-pill');
     const pimg=panel.querySelector('img');let y0=0;
     const zoomEl=(v,cls)=>{const z=document.createElement('div');z.className='hr-zoom'+(cls?' '+cls:'');v.forEach(([k,x])=>z.style.setProperty(k,x));
       z.style.setProperty('--hr-zc',bg);apply(z);document.body.append(z);return z};

@@ -69,3 +69,13 @@ h2.hr-title{font-family:var(--hr-title-font,var(--heading-font-font-family,inher
 .hr-t-color,.hr-t-color>*{color:var(--hr-title-color)!important}
 @media(max-width:767px){h2.hr-title{font-size:var(--hr-title-size-m,var(--hr-title-size,2.2rem))}}
 body.sqs-edit-mode-active .hr-title{display:none}
+/* plain button instead of hearts: data-hover-style="button", data-close-style="button" */
+.hr-badge.hr-btn-badge{width:auto;aspect-ratio:auto;filter:none;transform:translate(-50%,-50%) scale(.92);opacity:0;transition:opacity .3s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.hr-item:hover .hr-badge.hr-btn-badge,.hr-item:focus-visible .hr-badge.hr-btn-badge{transform:translate(-50%,-50%) scale(1);opacity:1}
+.hr-btn-badge>span,.hr-close.hr-pill span{position:static;transform:none;display:inline-block;white-space:nowrap}
+.hr-btn-badge>span{padding:.85em 1.6em;border-radius:999px;background:var(--hr-hover-color,#611015);color:var(--hr-hover-text,#E8BFBB);
+  font-family:var(--primary-button-font-font-family,inherit);font-size:var(--hr-hover-font,12px);letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.hr-close.hr-pill{width:auto;aspect-ratio:auto;padding:.85em 1.6em;border-radius:999px;background:var(--hr-close-color,#611015);color:var(--hr-close-text,#E8BFBB);
+  font-family:var(--primary-button-font-font-family,inherit);font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.hr-close.hr-pill svg{display:none}
+.hr-close.hr-pill:hover,.hr-close.hr-pill:focus-visible{transform:none}
