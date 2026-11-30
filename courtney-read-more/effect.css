@@ -54,3 +54,8 @@ a.rm-close span{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%
 a.rm-close:hover,a.rm-close:focus-visible{transform:scale(1.1) rotate(-4deg);
   filter:drop-shadow(0 0 var(--rm-glow-size,14px) var(--rm-glow,transparent)) drop-shadow(0 0 calc(var(--rm-glow-size,14px)*2) var(--rm-glow,transparent))}
 body.sqs-edit-mode-active a.rm-close{display:none!important}
+/* heartbeat instead of the hover tilt: data-button-motion="throb" */
+@keyframes rmThrob{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.1)}24%{transform:scale(.98)}34%{transform:scale(1.07)}}
+a.rm-heart-btn.rm-throb{animation:rmThrob var(--rm-throb-speed,1.6s) ease-in-out infinite}
+a.rm-heart-btn.rm-throb:hover,a.rm-heart-btn.rm-throb:focus-visible{transform:none}
+@media(prefers-reduced-motion:reduce){a.rm-heart-btn.rm-throb{animation:none}}

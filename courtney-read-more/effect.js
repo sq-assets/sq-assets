@@ -66,7 +66,8 @@
     Object.keys(groups).forEach(n=>{const b=groups[n].button;if(!b||b.button!=='heart')return;
       links(n).forEach(a=>{a.classList.add('rm-heart-btn');if(b.heartColor)a.style.setProperty('--rm-heart-color',b.heartColor);
         if(b.heartText)a.style.setProperty('--rm-heart-text',b.heartText);if(b.heartSize)a.style.setProperty('--rm-heart-w',b.heartSize);
-        if(b.glowColor)a.style.setProperty('--rm-glow',b.glowColor);if(b.glowSize)a.style.setProperty('--rm-glow-size',b.glowSize)})});
+        if(b.glowColor)a.style.setProperty('--rm-glow',b.glowColor);if(b.glowSize)a.style.setProperty('--rm-glow-size',b.glowSize);
+        if(b.buttonMotion==='throb')a.classList.add('rm-throb')})});
     /* heart zoom areas get a Close heart on the section itself */
     Object.keys(groups).forEach(n=>{const g=groups[n],s0=g.secs[0];if(s0.dataset.rmReveal!=='heart'||g.close==='off')return;
       g.keep=1;const c=document.createElement('a');c.href='#more-'+n;c.className='rm-close';c.setAttribute('aria-label',g.closeText||'Close');
