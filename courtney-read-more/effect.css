@@ -1,0 +1,7 @@
+/* Courtney Tibbets Events: read more (expandable sections). Kill Vanilla Studio, killvanillastudio.com */
+html.rm-live .rm-sec{overflow:hidden;transition:height var(--rm-speed,.8s) cubic-bezier(.6,0,.2,1)}
+html.rm-live .rm-sec>.content-wrapper,html.rm-live .rm-sec>.section-background{transition:opacity .6s ease .15s}
+html.rm-live .rm-sec:not(.rm-open)>.content-wrapper{opacity:0}
+.read-more-section{display:none}
+body.sqs-edit-mode-active .read-more-section{display:block;padding:8px 12px;border:1px dashed currentColor;font:600 11px/1.3 sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+body.sqs-edit-mode-active .read-more-section::before{content:"Read more section: " attr(data-more) " (hidden until its button is clicked)"}
