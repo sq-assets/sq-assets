@@ -7,7 +7,7 @@
     document.querySelectorAll('.read-more-section[data-more]').forEach(m=>{
       const s=m.closest('.page-section');if(!s)return;const n=m.dataset.more.trim();
       const g=groups[n]=groups[n]||{secs:[],less:'Read less'};g.secs.push(s);s.classList.add('rm-sec');
-      if(m.dataset.less)g.less=m.dataset.less;if(m.dataset.button)g.button=m.dataset;if(m.dataset.zoomColor)g.zoomColor=m.dataset.zoomColor;if(m.dataset.close)g.close=m.dataset.close;if(m.dataset.closeText)g.closeText=m.dataset.closeText;if(m.dataset.closeSize)g.closeSize=m.dataset.closeSize;if(m.dataset.closeColor)g.closeColor=m.dataset.closeColor;
+      if(m.dataset.less)g.less=m.dataset.less;if(m.dataset.button)g.button=m.dataset;if(m.dataset.zoomColor)g.zoomColor=m.dataset.zoomColor;if(m.dataset.close)g.close=m.dataset.close;if(m.dataset.closeText)g.closeText=m.dataset.closeText;if(m.dataset.heartStart!=null&&m.dataset.heartStart!=='')g.start=parseFloat(m.dataset.heartStart)||0;if(m.dataset.closeSize)g.closeSize=m.dataset.closeSize;if(m.dataset.closeColor)g.closeColor=m.dataset.closeColor;
       if(!g.button&&(m.dataset.glowColor||m.dataset.heartColor))g.button=m.dataset;
       s.dataset.rmReveal=(m.dataset.reveal||'slide').toLowerCase();
       s.querySelectorAll('.fe-block').forEach((b,i)=>b.style.setProperty('--rm-i',i));
@@ -58,16 +58,16 @@
         btn.scrollIntoView({block:'center',behavior:'instant'});
         requestAnimationFrame(()=>{g.secs.forEach(s=>s.classList.remove('rm-instant'));z.remove();
           const c0=heartC(btn,c1);zoom(btn,c0,c1,1)})},500)};
-    const inVars=(s,a,top)=>{const r=a&&a.isConnected?a.getBoundingClientRect():{left:innerWidth/2-40,top:innerHeight/2-40,width:80,height:80};
+    const inVars=(s,a,top,g)=>{const r=a&&a.isConnected?a.getBoundingClientRect():{left:innerWidth/2-40,top:innerHeight/2-40,width:80,height:80};
       const W=innerWidth,H=innerHeight-top,hx=r.left+r.width/2,hy=r.top+r.height/2-top;
       const far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-hx,y-hy)));
-      [['--hx',hx+'px'],['--hy',hy+'px'],['--hs0',Math.max(r.width,r.height)*.95+'px'],['--hs',Math.round(far*2.7)+'px'],['--rm-top',top+'px']].forEach(([k,v])=>s.style.setProperty(k,v))};
+      [['--hx',hx+'px'],['--hy',hy+'px'],['--hs0',(g&&g.start!=null?g.start:(a&&a.classList&&a.classList.contains('rm-heart-btn')?Math.max(r.width,r.height)*.95:0))+'px'],['--hs',Math.round(far*2.7)+'px'],['--rm-top',top+'px']].forEach(([k,v])=>s.style.setProperty(k,v))};
     const animEnd=(s,fn)=>{let d=0;const go=()=>{if(!d){d=1;fn()}};const h=e=>{if(e.target===s){s.removeEventListener('animationend',h);go()}};
       s.addEventListener('animationend',h);setTimeout(go,(parseFloat(getComputedStyle(s).getPropertyValue('--rm-heart-speed'))||1.4)*1000+300)};
     let y0=null;
     const heartOpen=(n,a)=>{busy=1;const g=groups[n],s0=g.secs[0],top=hb();y0=scrollY;g.last=a;
       g.secs.forEach(s=>{s.classList.remove('rm-closed','rm-done');s.classList.add('rm-instant','rm-open');s.style.height='auto'});
-      const natH=s0.offsetHeight;s0.style.height=natH+'px';s0.classList.add('rm-float');inVars(s0,a,top);s0.classList.add('rm-heartin');state[n]=1;label(n,true);
+      const natH=s0.offsetHeight;s0.style.height=natH+'px';s0.classList.add('rm-float');inVars(s0,a,top,g);s0.classList.add('rm-heartin');state[n]=1;label(n,true);
       animEnd(s0,()=>{s0.classList.remove('rm-float','rm-heartin');s0.classList.add('rm-done');s0.style.height='auto';
         scrollTo({top:s0.getBoundingClientRect().top+scrollY-top,behavior:'instant'});
         setTimeout(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')),60);busy=0;dispatchEvent(new Event('resize'))})};
@@ -78,7 +78,7 @@
       s0.classList.remove('rm-done');s0.style.height=s0.offsetHeight+'px';s0.classList.add('rm-float');
       g.secs.slice(1).forEach(s=>shut(s,1));
       if(y0!==null)scrollTo({top:y0,behavior:'instant'});else if(btn)btn.scrollIntoView({block:'center',behavior:'instant'});
-      inVars(s0,btn,top);s0.classList.add('rm-heartin','rm-back');
+      inVars(s0,btn,top,g);s0.classList.add('rm-heartin','rm-back');
       animEnd(s0,()=>{s0.classList.remove('rm-float','rm-heartin','rm-back');shut(s0,1);state[n]=0;label(n,false);
         setTimeout(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')),60);busy=0;if(btn)btn.focus({preventScroll:true})})};
     const set=(n,o,scroll,a)=>{if(busy)return;
