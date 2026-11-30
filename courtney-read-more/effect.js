@@ -24,7 +24,7 @@
       const end=e=>{if(e.target!==s||e.propertyName!=='height')return;s.removeEventListener('transitionend',end);if(!s.classList.contains('rm-open'))s.classList.add('rm-closed')};
       s.addEventListener('transitionend',end)};
     const open=(s,a)=>{s.classList.remove('rm-closed','rm-done');
-      if(s.dataset.rmReveal==='heart'){const W=s.offsetWidth,H=s.scrollHeight,sr=s.getBoundingClientRect(),r=a&&a.getBoundingClientRect();
+      if(s.dataset.rmReveal==='glide'){const W=s.offsetWidth,H=s.scrollHeight,sr=s.getBoundingClientRect(),r=a&&a.getBoundingClientRect();
         const hx=r?r.left+r.width/2-sr.left:W/2,hy=r?r.top+r.height/2-sr.top:H/2;
         const far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-hx,y-hy)));
         s.style.setProperty('--hx',hx+'px');s.style.setProperty('--hy',hy+'px');s.style.setProperty('--hs0',(r?Math.max(r.width,r.height)*.9:0)+'px');s.style.setProperty('--hs',Math.round(far*2.7)+'px');
@@ -58,7 +58,31 @@
         btn.scrollIntoView({block:'center',behavior:'instant'});
         requestAnimationFrame(()=>{g.secs.forEach(s=>s.classList.remove('rm-instant'));z.remove();
           const c0=heartC(btn,c1);zoom(btn,c0,c1,1)})},500)};
+    const inVars=(s,a,top)=>{const r=a&&a.isConnected?a.getBoundingClientRect():{left:innerWidth/2-40,top:innerHeight/2-40,width:80,height:80};
+      const W=innerWidth,H=innerHeight-top,hx=r.left+r.width/2,hy=r.top+r.height/2-top;
+      const far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-hx,y-hy)));
+      [['--hx',hx+'px'],['--hy',hy+'px'],['--hs0',Math.max(r.width,r.height)*.95+'px'],['--hs',Math.round(far*2.7)+'px'],['--rm-top',top+'px']].forEach(([k,v])=>s.style.setProperty(k,v))};
+    const animEnd=(s,fn)=>{let d=0;const go=()=>{if(!d){d=1;fn()}};const h=e=>{if(e.target===s){s.removeEventListener('animationend',h);go()}};
+      s.addEventListener('animationend',h);setTimeout(go,(parseFloat(getComputedStyle(s).getPropertyValue('--rm-heart-speed'))||1.4)*1000+300)};
+    let y0=null;
+    const heartOpen=(n,a)=>{busy=1;const g=groups[n],s0=g.secs[0],top=hb();y0=scrollY;g.last=a;
+      g.secs.forEach(s=>{s.classList.remove('rm-closed','rm-done');s.classList.add('rm-instant','rm-open');s.style.height='auto'});
+      s0.classList.add('rm-float');inVars(s0,a,top);s0.classList.add('rm-heartin');state[n]=1;label(n,true);
+      animEnd(s0,()=>{s0.classList.remove('rm-float','rm-heartin');s0.classList.add('rm-done');
+        scrollTo({top:s0.getBoundingClientRect().top+scrollY-top,behavior:'instant'});
+        requestAnimationFrame(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')));busy=0;dispatchEvent(new Event('resize'))})};
+    const heartClose=n=>{busy=1;const g=groups[n],s0=g.secs[0],top=hb();
+      const btn=links(n).find(x=>!g.secs.some(s=>s.contains(x)))||g.last;
+      g.secs.forEach(s=>s.classList.add('rm-instant'));
+      const r0=s0.getBoundingClientRect();if(r0.top>top+1||r0.bottom<innerHeight)scrollTo({top:r0.top+scrollY-top,behavior:'instant'});
+      s0.classList.remove('rm-done');s0.classList.add('rm-float');
+      g.secs.slice(1).forEach(s=>shut(s,1));
+      if(y0!==null)scrollTo({top:y0,behavior:'instant'});else if(btn)btn.scrollIntoView({block:'center',behavior:'instant'});
+      inVars(s0,btn,top);s0.classList.add('rm-heartin','rm-back');
+      animEnd(s0,()=>{s0.classList.remove('rm-float','rm-heartin','rm-back');shut(s0,1);state[n]=0;label(n,false);
+        requestAnimationFrame(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')));busy=0;if(btn)btn.focus({preventScroll:true})})};
     const set=(n,o,scroll,a)=>{if(busy)return;
+      if(groups[n].secs[0].dataset.rmReveal==='heart'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&(a||!o)){o?heartOpen(n,a):heartClose(n);return}
       if(a&&groups[n].secs[0].dataset.rmReveal==='zoom'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){o?zoomOpen(n,a):zoomClose(n,a);return}state[n]=o;const g=groups[n];
       g.secs.forEach(s=>o?open(s,a):shut(s));label(n,o);
       if(scroll&&o)setTimeout(()=>scrollTo({top:g.secs[0].getBoundingClientRect().top+scrollY-hb(),behavior:'smooth'}),120);
@@ -75,7 +99,7 @@
         if(b.glowColor)a.style.setProperty('--rm-glow',b.glowColor);if(b.glowSize)a.style.setProperty('--rm-glow-size',b.glowSize);
         if(b.buttonMotion==='throb')a.classList.add('rm-throb')})});
     /* heart zoom areas get a Close heart on the section itself */
-    Object.keys(groups).forEach(n=>{const g=groups[n],s0=g.secs[0];if(!/^(heart|zoom)$/.test(s0.dataset.rmReveal)||g.close==='off')return;
+    Object.keys(groups).forEach(n=>{const g=groups[n],s0=g.secs[0];if(!/^(heart|zoom|glide)$/.test(s0.dataset.rmReveal)||g.close==='off')return;
       g.keep=1;const c=document.createElement('a');c.href='#more-'+n;c.className='rm-close';c.setAttribute('aria-label',g.closeText||'Close');
       c.innerHTML='<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88 C20 66 4 50 4 30 C4 15 16 4 30 4 C39 4 46 9 50 17 C54 9 61 4 70 4 C84 4 96 15 96 30 C96 50 80 66 50 88Z"/></svg><span></span>';
       c.querySelector('span').textContent=g.closeText||'Close';const b=g.button||{};
