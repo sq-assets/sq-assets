@@ -28,7 +28,8 @@
     const page=build(el);
     /* full width of the screen, whatever the Code Block's width */
     const imp=(e,p,v)=>e.style.setProperty(p,v,'important');
-    const fit=()=>{for(let p=el.parentElement;p&&p!==sec;p=p.parentElement)imp(p,'overflow','visible');imp(sec,'overflow-x','clip');
+    const fit=()=>{const fe=el.closest('.fe-block');if(fe)el.style.height=fe.offsetHeight+'px';
+      for(let p=el.parentElement;p&&p!==sec;p=p.parentElement)imp(p,'overflow','visible');imp(sec,'overflow-x','clip');
       const w=page.wrap;w.style.width=document.documentElement.clientWidth+'px';w.style.marginLeft='0';w.style.marginLeft=-w.getBoundingClientRect().left+'px'};
     /* scroll-linked slide */
     const move=(set,raw)=>{const r=set.wrap.getBoundingClientRect(),vh=innerHeight,p=Math.min(Math.max((vh-r.top)/(vh+r.height),0),1),T=innerWidth*TRAVEL/100;
