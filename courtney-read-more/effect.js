@@ -67,15 +67,15 @@
     let y0=null;
     const heartOpen=(n,a)=>{busy=1;const g=groups[n],s0=g.secs[0],top=hb();y0=scrollY;g.last=a;
       g.secs.forEach(s=>{s.classList.remove('rm-closed','rm-done');s.classList.add('rm-instant','rm-open');s.style.height='auto'});
-      s0.classList.add('rm-float');inVars(s0,a,top);s0.classList.add('rm-heartin');state[n]=1;label(n,true);
-      animEnd(s0,()=>{s0.classList.remove('rm-float','rm-heartin');s0.classList.add('rm-done');
+      const natH=s0.offsetHeight;s0.style.height=natH+'px';s0.classList.add('rm-float');inVars(s0,a,top);s0.classList.add('rm-heartin');state[n]=1;label(n,true);
+      animEnd(s0,()=>{s0.classList.remove('rm-float','rm-heartin');s0.classList.add('rm-done');s0.style.height='auto';
         scrollTo({top:s0.getBoundingClientRect().top+scrollY-top,behavior:'instant'});
         requestAnimationFrame(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')));busy=0;dispatchEvent(new Event('resize'))})};
     const heartClose=n=>{busy=1;const g=groups[n],s0=g.secs[0],top=hb();
       const btn=links(n).find(x=>!g.secs.some(s=>s.contains(x)))||g.last;
       g.secs.forEach(s=>s.classList.add('rm-instant'));
       const r0=s0.getBoundingClientRect();if(r0.top>top+1||r0.bottom<innerHeight)scrollTo({top:r0.top+scrollY-top,behavior:'instant'});
-      s0.classList.remove('rm-done');s0.classList.add('rm-float');
+      s0.classList.remove('rm-done');s0.style.height=s0.offsetHeight+'px';s0.classList.add('rm-float');
       g.secs.slice(1).forEach(s=>shut(s,1));
       if(y0!==null)scrollTo({top:y0,behavior:'instant'});else if(btn)btn.scrollIntoView({block:'center',behavior:'instant'});
       inVars(s0,btn,top);s0.classList.add('rm-heartin','rm-back');

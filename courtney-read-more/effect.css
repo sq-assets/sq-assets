@@ -66,7 +66,6 @@ a.rm-heart-btn.rm-throb{animation:rmThrob var(--rm-throb-speed,1.6s) ease-in-out
 a.rm-heart-btn.rm-throb:hover,a.rm-heart-btn.rm-throb:focus-visible{transform:none}
 @media(prefers-reduced-motion:reduce){a.rm-heart-btn.rm-throb{animation:none}}
 /* reveal: heart (in place), the section opens out of the heart button where it is, with the page still around it */
-html.rm-live .rm-sec.rm-float{position:fixed!important;left:0!important;right:0!important;top:var(--rm-top,0px)!important;z-index:9000;height:auto!important;
-  max-height:calc(100vh - var(--rm-top,0px));overflow:hidden;margin:0!important}
+html.rm-live .rm-sec.rm-float{position:fixed!important;left:0!important;right:0!important;top:var(--rm-top,0px)!important;z-index:9000;overflow:hidden;margin:0!important}
 .rm-sec.rm-heartin{-webkit-mask:var(--rm-heart) no-repeat;mask:var(--rm-heart) no-repeat;animation:rmHeart var(--rm-heart-speed,1.4s) cubic-bezier(.6,0,.25,1) both}
 .rm-sec.rm-heartin.rm-back{animation-direction:reverse;animation-timing-function:cubic-bezier(.75,0,.4,1)}
