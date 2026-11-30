@@ -66,3 +66,6 @@
 @keyframes kvArrowBob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 .ddg-gallery[data-arrow-position="bottom-right"] .ddg-arrow{left:auto!important;right:var(--arrow-x,4vw)!important;bottom:var(--arrow-y,40px)!important;animation:kvArrowBob 1.8s ease-in-out infinite!important}
 .ddg-gallery[data-arrow-position="bottom-left"] .ddg-arrow{right:auto!important;left:var(--arrow-x,4vw)!important;bottom:var(--arrow-y,40px)!important;animation:kvArrowBob 1.8s ease-in-out infinite!important}
+/* heading in the middle of the hero: data-heading-align="center" on the .ddg-gallery div */
+.ddg-gallery[data-heading-align="center"] .ddg-heading{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0 4vw!important;text-align:center!important}
+.ddg-gallery[data-heading-align="center"] .ddg-heading h1{text-align:center!important;margin:0!important}
