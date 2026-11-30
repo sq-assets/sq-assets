@@ -46,11 +46,11 @@
     const fit=()=>{const fe=el.closest('.fe-block');if(fe)el.style.height=fe.offsetHeight+'px';
       const w0=page.wrap;
       if(mode()==='screen'){const hd=document.querySelector('#header'),hb=hd?hd.offsetHeight:0,pad=parseFloat(ds.screenGap||24);
-        sec.style.minHeight=innerHeight+'px';const off=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;
+        sec.style.minHeight='';sec.style.height=innerHeight+'px';sec.style.setProperty('overflow','clip','important');const off=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;
         let h=innerHeight*ROWS/100,t=(innerHeight-h)/2;if(t<hb+pad){t=hb+pad;h=Math.min(h,innerHeight-t-pad)}
         w0.style.top=(t-off)+'px';w0.style.bottom='auto';w0.style.height=Math.max(160,h)+'px'}
-      else{sec.style.minHeight='';w0.style.top=w0.style.bottom=w0.style.height=''}
-      for(let p=el.parentElement;p&&p!==sec;p=p.parentElement)imp(p,'overflow','visible');imp(sec,'overflow-x','clip');
+      else{sec.style.minHeight=sec.style.height='';sec.style.removeProperty('overflow');w0.style.top=w0.style.bottom=w0.style.height=''}
+      for(let p=el.parentElement;p&&p!==sec;p=p.parentElement)imp(p,'overflow','visible');if(mode()!=='screen')imp(sec,'overflow-x','clip');
       const w=page.wrap;w.style.width=document.documentElement.clientWidth+'px';w.style.marginLeft='0';w.style.marginLeft=-w.getBoundingClientRect().left+'px'};
     const pin=()=>{const want=!edit();
       if(want&&!scene.isConnected){sec.classList.add('hr-sec');sec.before(scene);scene.append(sec)}
