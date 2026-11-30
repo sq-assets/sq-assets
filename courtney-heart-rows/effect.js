@@ -53,10 +53,10 @@
       const hx=r.left+r.width/2,hy=r.top+r.height/2,W=innerWidth,H=innerHeight;
       const far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-hx,y-hy)));
       [['--hx',hx+'px'],['--hy',hy+'px'],['--hs0',Math.max(40,Math.min(r.width,r.height))+'px'],['--hs',Math.round(far*2.7)+'px']].forEach(([k,v])=>lb.style.setProperty(k,v))};
-    const show=(img,smooth)=>{const u=img.dataset.full;hero.classList.add('hr-out');
+    const show=(img,smooth,first)=>{const u=img.dataset.full;if(first){hero.src=img.currentSrc||img.src}else hero.classList.add('hr-out');
       const pre=new Image();pre.onload=()=>{hero.src=pre.src;hero.classList.remove('hr-out')};pre.src=u+'?format=2500w';
-      if(!hero.src)hero.src=img.currentSrc||img.src;lb.scrollTo({top:0,behavior:smooth?'smooth':'instant'})};
-    const open=img=>{if(busy)return;busy=1;opener=img;hero.removeAttribute('src');show(img);vars(img);
+      lb.scrollTo({top:0,behavior:smooth?'smooth':'instant'})};
+    const open=img=>{if(busy)return;busy=1;opener=img;show(img,0,1);vars(img);
       document.documentElement.classList.add('hr-lock');lb.classList.add('open');inner.fill();move(inner,1);update();
       if(reduce()){busy=0;lb.querySelector('.hr-close').focus();return}
       lb.classList.add('zooming');lb.addEventListener('animationend',()=>{lb.classList.remove('zooming');busy=0;lb.querySelector('.hr-close').focus({preventScroll:true})},{once:true})};
