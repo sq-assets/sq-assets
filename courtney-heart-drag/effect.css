@@ -69,3 +69,8 @@
 /* heading in the middle of the hero: data-heading-align="center" on the .ddg-gallery div */
 .ddg-gallery[data-heading-align="center"] .ddg-heading{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0 4vw!important;text-align:center!important}
 .ddg-gallery[data-heading-align="center"] .ddg-heading h1{text-align:center!important;margin:0!important}
+/* heading on two lines on every screen: data-heading-lines="two" (splits at the |) */
+.ddg-gallery[data-heading-lines="two"] .ddg-heading h1 span{display:block!important}
+.ddg-gallery[data-heading-lines="two"] .ddg-heading h1 span+span::before{content:none!important}
+/* only a few photos in front of the name: data-above="few" (1 in 6) */
+.ddg-gallery[data-above="few"] .ddg-tile:nth-child(6n+1){z-index:60!important}
