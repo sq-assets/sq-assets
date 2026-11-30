@@ -49,3 +49,14 @@ html.hr-lock,html.hr-lock body{overflow:hidden!important}
 .hr-close:hover,.hr-close:focus-visible{transform:scale(1.1) rotate(-4deg);outline:none;
   filter:drop-shadow(0 0 var(--hr-glow-size,12px) var(--hr-glow,#ff62c2)) drop-shadow(0 0 calc(var(--hr-glow-size,12px)*2) var(--hr-glow,#ff62c2))}
 @media(prefers-reduced-motion:reduce){.hr-lb.zooming,.hr-lb.closing{animation:none;-webkit-mask:none;mask:none}.hr-ring{display:none}}
+/* open on the page (data-open="page") */
+.hr-panel{position:relative;width:100%;height:100vh;height:100svh;background:var(--hr-bg,#F8F7F3);margin-bottom:var(--hr-hero-gap,24px);overflow:hidden}
+.hr-panel>img{width:100%;height:100%;display:block;object-fit:var(--hr-fit,cover);transition:opacity .4s ease;-webkit-user-drag:none;user-select:none}
+.hr-panel>img.hr-out{opacity:0}
+.hr-panel .hr-close{position:absolute;top:calc(var(--hr-hb,0px) + 20px)}
+.hr-zoom{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:var(--hr-zc,#F8F7F3);transition:opacity .45s ease;
+  -webkit-mask:var(--hr-heart) no-repeat;mask:var(--hr-heart) no-repeat;animation:hrZoom var(--hr-speed,1.3s) cubic-bezier(.6,0,.25,1) both}
+.hr-zoom.closing{animation-direction:reverse;animation-timing-function:cubic-bezier(.75,0,.4,1)}
+.hr-zoom.flat{animation:none;-webkit-mask:none;mask:none}
+.hr-zoom.fade{opacity:0}
+@media(prefers-reduced-motion:reduce){.hr-zoom{animation:none;-webkit-mask:none;mask:none}}
