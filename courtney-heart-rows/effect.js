@@ -37,7 +37,7 @@
     /* page: full width, section holds until every photo has passed */
     const page=build(el);
     const imp=(e,p,v)=>e.style.setProperty(p,v,'important');
-    const scene=document.createElement('div');scene.className='hr-scene';
+    const scene=document.createElement('div');scene.className='hr-scene';let stickTop=0;
     const D=set=>Math.max(0,...set.rs.map(r=>r.d));
     const fit=()=>{const fe=el.closest('.fe-block');if(fe)el.style.height=fe.offsetHeight+'px';
       for(let p=el.parentElement;p&&p!==sec;p=p.parentElement)imp(p,'overflow','visible');imp(sec,'overflow-x','clip');
@@ -45,8 +45,11 @@
     const pin=()=>{const want=!edit();
       if(want&&!scene.isConnected){sec.classList.add('hr-sec');sec.before(scene);scene.append(sec)}
       else if(!want&&scene.isConnected){scene.replaceWith(sec);sec.classList.remove('hr-sec')}
-      if(scene.isConnected)scene.style.height=(sec.offsetHeight+D(page)*PACE)+'px'};
-    const pageP=()=>{if(!scene.isConnected)return 0;const r=scene.getBoundingClientRect(),run=scene.offsetHeight-sec.offsetHeight;return run>0?clamp(-r.top/run):0};
+      if(!scene.isConnected){sec.style.top='';return}
+      const H=innerHeight,sh=sec.offsetHeight,off=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;
+      stickTop=sh<=H?0:Math.min(0,Math.max(H-sh,H/2-off-el.offsetHeight/2));sec.style.top=stickTop+'px';
+      scene.style.height=(sh+D(page)*PACE)+'px'};
+    const pageP=()=>{if(!scene.isConnected)return 0;const r=scene.getBoundingClientRect(),run=scene.offsetHeight-sec.offsetHeight;return run>0?clamp((stickTop-r.top)/run):0};
     /* full-screen view */
     const bg=ds.bg||(()=>{for(const e of [sec.querySelector('.section-background'),sec,document.body]){if(!e)continue;const c=getComputedStyle(e).backgroundColor;if(solid(c))return c}return '#F8F7F3'})();
     const lb=document.createElement('div');lb.className='hr-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo');
