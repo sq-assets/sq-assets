@@ -1,0 +1,9 @@
+/* Courtney Tibbets Events: header. Burger menu on every screen size, burgundy lines, her name hidden in the header.
+   Kill Vanilla Studio, killvanillastudio.com */
+@media (min-width:768px){
+  .header-display-desktop{display:none!important}
+  .header-display-mobile{display:flex!important}
+}
+.header .header-title{display:none!important}
+.header-display-mobile .header-burger{margin-left:auto!important;margin-right:0!important}
+.header-burger-btn .top-bun,.header-burger-btn .patty,.header-burger-btn .bottom-bun{background-color:var(--burger-color,#611015)!important}
