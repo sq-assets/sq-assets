@@ -70,7 +70,7 @@
       const natH=s0.offsetHeight;s0.style.height=natH+'px';s0.classList.add('rm-float');inVars(s0,a,top);s0.classList.add('rm-heartin');state[n]=1;label(n,true);
       animEnd(s0,()=>{s0.classList.remove('rm-float','rm-heartin');s0.classList.add('rm-done');s0.style.height='auto';
         scrollTo({top:s0.getBoundingClientRect().top+scrollY-top,behavior:'instant'});
-        requestAnimationFrame(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')));busy=0;dispatchEvent(new Event('resize'))})};
+        setTimeout(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')),60);busy=0;dispatchEvent(new Event('resize'))})};
     const heartClose=n=>{busy=1;const g=groups[n],s0=g.secs[0],top=hb();
       const btn=links(n).find(x=>!g.secs.some(s=>s.contains(x)))||g.last;
       g.secs.forEach(s=>s.classList.add('rm-instant'));
@@ -80,7 +80,7 @@
       if(y0!==null)scrollTo({top:y0,behavior:'instant'});else if(btn)btn.scrollIntoView({block:'center',behavior:'instant'});
       inVars(s0,btn,top);s0.classList.add('rm-heartin','rm-back');
       animEnd(s0,()=>{s0.classList.remove('rm-float','rm-heartin','rm-back');shut(s0,1);state[n]=0;label(n,false);
-        requestAnimationFrame(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')));busy=0;if(btn)btn.focus({preventScroll:true})})};
+        setTimeout(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')),60);busy=0;if(btn)btn.focus({preventScroll:true})})};
     const set=(n,o,scroll,a)=>{if(busy)return;
       if(groups[n].secs[0].dataset.rmReveal==='heart'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&(a||!o)){o?heartOpen(n,a):heartClose(n);return}
       if(a&&groups[n].secs[0].dataset.rmReveal==='zoom'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){o?zoomOpen(n,a):zoomClose(n,a);return}state[n]=o;const g=groups[n];
