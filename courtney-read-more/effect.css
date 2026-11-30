@@ -7,12 +7,18 @@ html.rm-live .rm-sec:not(.rm-open)>.content-wrapper{opacity:0}
 body.sqs-edit-mode-active .read-more-section{display:block;padding:8px 12px;border:1px dashed currentColor;font:600 11px/1.3 sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 body.sqs-edit-mode-active .read-more-section::before{content:"Read more section: " attr(data-more) " (hidden until its button is clicked)"}
 
-/* reveal: heart, grows out of the clicked button */
-.rm-sec[data-rm-reveal=heart].rm-open{-webkit-mask:var(--rm-heart) no-repeat;mask:var(--rm-heart) no-repeat;animation:rmHeart var(--rm-heart-speed,1.5s) cubic-bezier(.55,0,.25,1) forwards}
-@keyframes rmHeart{
-  from{-webkit-mask-size:0px auto;mask-size:0px auto;-webkit-mask-position:var(--hx) var(--hy);mask-position:var(--hx) var(--hy)}
-  to{-webkit-mask-size:var(--hs) auto;mask-size:var(--hs) auto;
+/* reveal: heart zoom, the button grows into the new section */
+.rm-zoom{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:var(--c1);
+  -webkit-mask:var(--rm-heart) no-repeat;mask:var(--rm-heart) no-repeat;transition:opacity .5s ease;
+  animation:rmZoom var(--rm-zoom-speed,1.1s) cubic-bezier(.6,0,.25,1) forwards}
+.rm-zoom.rm-back{animation-direction:reverse;animation-timing-function:cubic-bezier(.75,0,.4,1)}
+.rm-zoom.rm-fade{opacity:0}
+@keyframes rmZoom{
+  from{background:var(--c0);-webkit-mask-size:var(--hs0) auto;mask-size:var(--hs0) auto;
+       -webkit-mask-position:calc(var(--hx) - var(--hs0)/2) calc(var(--hy) - var(--hs0)*.45);mask-position:calc(var(--hx) - var(--hs0)/2) calc(var(--hy) - var(--hs0)*.45)}
+  to{background:var(--c1);-webkit-mask-size:var(--hs) auto;mask-size:var(--hs) auto;
      -webkit-mask-position:calc(var(--hx) - var(--hs)/2) calc(var(--hy) - var(--hs)*.45);mask-position:calc(var(--hx) - var(--hs)/2) calc(var(--hy) - var(--hs)*.45)}}
+html.rm-live .rm-sec.rm-instant{transition:none!important}
 /* reveal: curtain */
 .rm-sec[data-rm-reveal=curtain].rm-open{animation:rmCurtain 1s cubic-bezier(.7,0,.2,1) both}
 @keyframes rmCurtain{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
@@ -26,7 +32,8 @@ body.sqs-edit-mode-active .read-more-section::before{content:"Read more section:
 /* reveal: blur */
 .rm-sec[data-rm-reveal=blur].rm-open>.content-wrapper{animation:rmBlur 1s ease both}
 @keyframes rmBlur{from{opacity:0;filter:blur(18px);transform:scale(1.04)}to{opacity:1;filter:none;transform:none}}
-@media(prefers-reduced-motion:reduce){.rm-sec.rm-open,.rm-sec.rm-open *{animation:none!important;-webkit-mask:none!important;mask:none!important}}
+.rm-zoom{}
+@media(prefers-reduced-motion:reduce){.rm-zoom{display:none}.rm-sec.rm-open,.rm-sec.rm-open *{animation:none!important;-webkit-mask:none!important;mask:none!important}}
 
 /* heart-shaped button (data-button="heart" on the marker) */
 a.rm-heart-btn{position:relative!important;z-index:0;display:inline-grid!important;place-items:center;width:var(--rm-heart-w,150px)!important;height:auto!important;aspect-ratio:10/9;

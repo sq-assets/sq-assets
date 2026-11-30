@@ -7,7 +7,7 @@
     document.querySelectorAll('.read-more-section[data-more]').forEach(m=>{
       const s=m.closest('.page-section');if(!s)return;const n=m.dataset.more.trim();
       const g=groups[n]=groups[n]||{secs:[],less:'Read less'};g.secs.push(s);s.classList.add('rm-sec');
-      if(m.dataset.less)g.less=m.dataset.less;if(m.dataset.button)g.button=m.dataset;
+      if(m.dataset.less)g.less=m.dataset.less;if(m.dataset.button)g.button=m.dataset;if(m.dataset.zoomColor)g.zoomColor=m.dataset.zoomColor;
       s.dataset.rmReveal=(m.dataset.reveal||'slide').toLowerCase();
       s.querySelectorAll('.fe-block').forEach((b,i)=>b.style.setProperty('--rm-i',i));
     });
@@ -20,17 +20,38 @@
       a.setAttribute('aria-expanded',open)});
     const shut=(s,now)=>{s.classList.remove('rm-open');s.style.height=s.scrollHeight+'px';
       if(now){s.style.height='0px';return}s.offsetHeight;s.style.height='0px'};
-    const open=(s,a)=>{
-      if(s.dataset.rmReveal==='heart'){const W=s.offsetWidth,H=s.scrollHeight,sr=s.getBoundingClientRect(),r=a&&a.getBoundingClientRect();
-        const hx=r?r.left+r.width/2-sr.left:W/2,hy=r?r.top+r.height/2-sr.top:H/2;
-        const far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-hx,y-hy)));
-        s.style.setProperty('--hx',hx+'px');s.style.setProperty('--hy',hy+'px');s.style.setProperty('--hs',Math.round(far*2.7)+'px')}
-      s.classList.add('rm-open');s.style.height=s.scrollHeight+'px';
+    const open=s=>{s.classList.add('rm-open');s.style.height=s.scrollHeight+'px';
       const done=e=>{if(e.target!==s||e.propertyName!=='height')return;s.removeEventListener('transitionend',done);
         if(s.classList.contains('rm-open'))s.style.height='auto';dispatchEvent(new Event('resize'))};
       s.addEventListener('transitionend',done)};
-    const set=(n,o,scroll,a)=>{state[n]=o;const g=groups[n];
-      g.secs.forEach(s=>o?open(s,a):shut(s));label(n,o);
+    const bg=s=>{for(const e of [s.querySelector('.section-background'),s,document.body]){if(!e)continue;
+      const c=getComputedStyle(e).backgroundColor;if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c))return c}return '#fff'};
+    let busy=0;
+    const heartC=(a,d)=>{const c=getComputedStyle(a,'::before').backgroundColor;return c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c)?c:d};
+    const zoom=(a,c0,c1,back,mid)=>{const r=a.getBoundingClientRect(),W=innerWidth,H=innerHeight,hx=r.left+r.width/2,hy=r.top+r.height/2;
+      const far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-hx,y-hy)));
+      const z=document.createElement('div');z.className='rm-zoom'+(back?' rm-back':'');
+      [['--hx',hx+'px'],['--hy',hy+'px'],['--hs0',Math.max(r.width,20)+'px'],['--hs',Math.round(far*2.7)+'px'],['--c0',c0],['--c1',c1]]
+        .forEach(([k,v])=>z.style.setProperty(k,v));
+      document.body.append(z);busy=1;
+      z.addEventListener('animationend',()=>{if(!back){mid();z.classList.add('rm-fade');setTimeout(()=>{z.remove();busy=0},520)}else{z.remove();busy=0}},{once:true});
+      return z};
+    const zoomOpen=(n,a)=>{const g=groups[n],s0=g.secs[0],c1=g.zoomColor||bg(s0),c0=heartC(a,c1);
+      state[n]=1;label(n,true);
+      zoom(a,c0,c1,0,()=>{g.secs.forEach(s=>{s.classList.add('rm-instant','rm-open');s.style.height='auto'});
+        scrollTo({top:s0.getBoundingClientRect().top+scrollY-hb(),behavior:'instant'});
+        requestAnimationFrame(()=>g.secs.forEach(s=>s.classList.remove('rm-instant')));dispatchEvent(new Event('resize'))})};
+    const zoomClose=(n,a)=>{const g=groups[n],s0=g.secs[0],c1=g.zoomColor||bg(s0);
+      const z=document.createElement('div');z.className='rm-zoom rm-fade';z.style.background=c1;z.style.animation='none';z.style.webkitMask=z.style.mask='none';
+      document.body.append(z);busy=1;requestAnimationFrame(()=>z.classList.remove('rm-fade'));
+      setTimeout(()=>{g.secs.forEach(s=>{s.classList.add('rm-instant');shut(s,1)});state[n]=0;label(n,false);
+        const btn=links(n).find(x=>!g.secs.some(s=>s.contains(x)))||a;
+        btn.scrollIntoView({block:'center',behavior:'instant'});
+        requestAnimationFrame(()=>{g.secs.forEach(s=>s.classList.remove('rm-instant'));z.remove();
+          const c0=heartC(btn,c1);zoom(btn,c0,c1,1)})},500)};
+    const set=(n,o,scroll,a)=>{if(busy)return;
+      if(a&&groups[n].secs[0].dataset.rmReveal==='heart'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){o?zoomOpen(n,a):zoomClose(n,a);return}state[n]=o;const g=groups[n];
+      g.secs.forEach(s=>o?open(s):shut(s));label(n,o);
       if(scroll&&o)setTimeout(()=>scrollTo({top:g.secs[0].getBoundingClientRect().top+scrollY-hb(),behavior:'smooth'}),120);
       if(!o){const prev=g.secs[0].previousElementSibling;const r=prev&&prev.getBoundingClientRect();
         if(r&&r.bottom<hb())scrollTo({top:r.top+scrollY-hb(),behavior:'smooth'})}};
