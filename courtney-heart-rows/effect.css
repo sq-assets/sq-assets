@@ -60,3 +60,9 @@ html.hr-lock,html.hr-lock body{overflow:hidden!important}
 .hr-zoom.flat{animation:none;-webkit-mask:none;mask:none}
 .hr-zoom.fade{opacity:0}
 @media(prefers-reduced-motion:reduce){.hr-zoom{animation:none;-webkit-mask:none;mask:none}}
+/* heading above the rows (data-title) */
+.hr-title{position:absolute;left:0;top:0;margin:0!important;padding:0 4vw;box-sizing:border-box;z-index:2;pointer-events:none;
+  font-family:var(--hr-title-font,var(--heading-font-font-family,inherit));font-size:var(--hr-title-size,clamp(2rem,5vw,4.5rem));line-height:1.05;
+  color:var(--hr-title-color,currentColor);text-align:var(--hr-title-align,center);text-transform:var(--hr-title-case,none)}
+@media(max-width:767px){.hr-title{font-size:var(--hr-title-size-m,var(--hr-title-size,2.2rem))}}
+body.sqs-edit-mode-active .hr-title{display:none}

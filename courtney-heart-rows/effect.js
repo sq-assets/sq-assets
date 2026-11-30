@@ -43,13 +43,27 @@
     const scene=document.createElement('div');scene.className='hr-scene';let stickTop=0;
     const D=set=>Math.max(0,...set.rs.map(r=>r.d));
     const mode=()=>((innerWidth<768?ds.heightMobile||ds.height:ds.height)||'block').trim();
+    /* optional heading above the rows */
+    const TITLE=(ds.title||'').trim();let title=null;
+    if(TITLE){title=document.createElement('h2');title.className='hr-title';title.textContent=TITLE;el.append(title);
+      const tv={'--hr-title-color':ds.titleColor,'--hr-title-size':px(ds.titleSize),'--hr-title-size-m':px(ds.titleSizeMobile),'--hr-title-align':ds.titleAlign,'--hr-title-case':ds.titleCase};
+      Object.entries(tv).forEach(([k,v])=>{if(v)el.style.setProperty(k,v)});
+      if(ds.titleFont){el.style.setProperty('--hr-title-font','"'+ds.titleFont+'"');
+        if(ds.titleFontUrl&&window.FontFace)new FontFace(ds.titleFont,'url("'+ds.titleFontUrl+'")').load().then(f=>{document.fonts.add(f);refresh()}).catch(()=>{})}}
+    const TGAP=parseFloat(ds.titleGap||24);
     const fit=()=>{const fe=el.closest('.fe-block');if(fe)el.style.height=fe.offsetHeight+'px';
       const w0=page.wrap;
+      if(edit()){sec.style.minHeight=sec.style.height='';sec.style.removeProperty('overflow');w0.style.top=w0.style.bottom=w0.style.height='';return}
+      const off=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;
       if(mode()==='screen'){const hd=document.querySelector('#header'),hb=hd?hd.offsetHeight:0,pad=parseFloat(ds.screenGap||24);
-        sec.style.minHeight='';sec.style.height=innerHeight+'px';sec.style.setProperty('overflow','clip','important');const off=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;
-        let h=innerHeight*ROWS/100,t=(innerHeight-h)/2;if(t<hb+pad){t=hb+pad;h=Math.min(h,innerHeight-t-pad)}
-        w0.style.top=(t-off)+'px';w0.style.bottom='auto';w0.style.height=Math.max(160,h)+'px'}
-      else{sec.style.minHeight=sec.style.height='';sec.style.removeProperty('overflow');w0.style.top=w0.style.bottom=w0.style.height=''}
+        sec.style.minHeight='';sec.style.height=innerHeight+'px';sec.style.setProperty('overflow','clip','important');
+        let tTop=hb+pad,th=0;if(title){title.style.top=(tTop-off)+'px';th=title.offsetHeight+TGAP}
+        let h=innerHeight*ROWS/100,t=(innerHeight-h)/2;const minTop=tTop+th;if(t<minTop){t=minTop;h=Math.min(h,innerHeight-t-pad)}
+        w0.style.top=(t-off)+'px';w0.style.bottom='auto';w0.style.height=Math.max(140,h)+'px'}
+      else{sec.style.minHeight=sec.style.height='';sec.style.removeProperty('overflow');
+        if(title){title.style.top='0px';const th=title.offsetHeight+TGAP;w0.style.top=th+'px';w0.style.bottom='0px';w0.style.height=''}
+        else w0.style.top=w0.style.bottom=w0.style.height=''}
+      if(title){title.style.width=document.documentElement.clientWidth+'px';title.style.marginLeft='0';title.style.marginLeft=-title.getBoundingClientRect().left+'px'}
       for(let p=el.parentElement;p&&p!==sec;p=p.parentElement)imp(p,'overflow','visible');if(mode()!=='screen')imp(sec,'overflow-x','clip');
       const w=page.wrap;w.style.width=document.documentElement.clientWidth+'px';w.style.marginLeft='0';w.style.marginLeft=-w.getBoundingClientRect().left+'px'};
     const pin=()=>{const want=!edit();
@@ -144,7 +158,7 @@
     if(ds.protect!=='off')[el,lb].forEach(x=>x.addEventListener('contextmenu',e=>{if(e.target.closest('.hr-item,.hr-hero'))e.preventDefault()}));
     lb.addEventListener('scroll',update,{passive:true});addEventListener('scroll',update,{passive:true});
     const refresh=()=>{fit();measure(page);pin();if(lb.classList.contains('open'))sizeInner();place(page,pageP(),1);update()};
-    new MutationObserver(()=>{pin();update()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(()=>refresh()).observe(document.body,{attributes:true,attributeFilter:['class']});
     addEventListener('resize',refresh);addEventListener('load',refresh);refresh();
   };
   const go=()=>document.querySelectorAll('.heart-rows').forEach(init);
