@@ -11,3 +11,7 @@
 .header-display-mobile .header-burger{margin-left:auto!important;margin-right:0!important}
 .header-burger-btn .patty{display:block!important;opacity:1!important}
 .header-burger-btn .top-bun,.header-burger-btn .patty,.header-burger-btn .bottom-bun{background-color:var(--burger-color,#611015)!important}
+/* button hover: burgundy fill with white text */
+.sqs-block-button-element:not(.rm-heart-btn):hover,.sqs-block-button-element:not(.rm-heart-btn):focus-visible,
+.sqs-button-element--primary:not(.rm-heart-btn):hover,.sqs-button-element--secondary:not(.rm-heart-btn):hover,.sqs-button-element--tertiary:not(.rm-heart-btn):hover{
+  background-color:var(--btn-hover-bg,#611015)!important;border-color:var(--btn-hover-bg,#611015)!important;color:var(--btn-hover-text,#ffffff)!important}
