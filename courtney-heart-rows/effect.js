@@ -63,7 +63,7 @@
       const r=document.createRange();r.selectNodeContents(head);const tw=r.getBoundingClientRect().width,cs=getComputedStyle(title);
       const avail=title.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
       if(tw>0)head.style.setProperty('font-size',(100*avail/tw*.98).toFixed(2)+'px','important')};
-    const sizeTitle=()=>{title.style.width=document.documentElement.clientWidth+'px';title.style.marginLeft='0';title.style.marginLeft=-title.getBoundingClientRect().left+'px';fillTitle()};
+    const sizeTitle=()=>{title.style.width=document.documentElement.clientWidth+'px';title.style.setProperty('margin-left','0px','important');title.style.setProperty('margin-left',-title.getBoundingClientRect().left+'px','important');fillTitle()};
     const TGAP=parseFloat(ds.titleGap||24);
     const fit=()=>{const fe=el.closest('.fe-block');if(fe)el.style.height=fe.offsetHeight+'px';
       const w0=page.wrap;
