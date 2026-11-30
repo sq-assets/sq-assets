@@ -74,9 +74,11 @@
       const far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-hx,y-hy)));
       const v=[['--hx',hx+'px'],['--hy',hy+'px'],['--hs0',Math.max(40,Math.min(r.width,r.height)*.9)+'px'],['--hs',Math.round(far*2.7)+'px']];
       v.forEach(([k,x])=>lb.style.setProperty(k,x));return v};
+    const after=(fn)=>{let d=0;const go=()=>{if(!d){d=1;fn()}};lb.addEventListener('animationend',go,{once:true});
+      setTimeout(go,(parseFloat(getComputedStyle(lb).getPropertyValue('--hr-speed'))||1.3)*1000+250)};
     const ring=(v,back)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 90');s.setAttribute('preserveAspectRatio','none');
       s.setAttribute('class','hr-ring'+(back?' closing':''));s.innerHTML='<path d="'+HEART+'"/>';v.forEach(([k,x])=>s.style.setProperty(k,x));apply(s);
-      document.body.append(s);s.addEventListener('animationend',()=>s.remove(),{once:true})};
+      document.body.append(s);s.addEventListener('animationend',()=>s.remove(),{once:true});setTimeout(()=>s.remove(),2500)};
     const show=(it,smooth,first)=>{const u=it.dataset.full,thumb=it.querySelector('img');
       if(first)hero.src=thumb.currentSrc||thumb.src;else hero.classList.add('hr-out');
       const pre=new Image();pre.onload=()=>{hero.src=pre.src;hero.classList.remove('hr-out')};pre.src=u+'?format=2500w';
@@ -85,11 +87,11 @@
       document.documentElement.classList.add('hr-lock');lb.classList.add('open');sizeInner();place(inner,0,1);update();
       if(reduce()){busy=0;return}
       lb.classList.add('zooming');ring(v);
-      lb.addEventListener('animationend',()=>{lb.classList.remove('zooming');busy=0;lb.querySelector('.hr-close').focus({preventScroll:true})},{once:true})};
+      after(()=>{lb.classList.remove('zooming');busy=0;lb.querySelector('.hr-close').focus({preventScroll:true})})};
     const close=()=>{if(busy||!lb.classList.contains('open'))return;busy=1;
       const done=()=>{lb.classList.remove('open','closing');document.documentElement.classList.remove('hr-lock');busy=0;if(opener)opener.focus({preventScroll:true})};
       if(reduce()){done();return}
-      const v=setVars(opener);lb.classList.add('closing');ring(v,1);lb.addEventListener('animationend',done,{once:true})};
+      const v=setVars(opener);lb.classList.add('closing');ring(v,1);after(done)};
     el.addEventListener('click',e=>{const it=e.target.closest('.hr-item');if(it)open(it)});
     el.addEventListener('keydown',e=>{const it=e.target.closest('.hr-item');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(it)}});
     lb.addEventListener('click',e=>{if(e.target.closest('.hr-close')){e.preventDefault();close();return}
