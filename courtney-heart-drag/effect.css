@@ -76,3 +76,10 @@
 .ddg-gallery[data-above="few"] .ddg-tile:nth-child(6n+1){z-index:60!important}
 /* hero runs up under a see-through header: data-under-header="on" on the .ddg-gallery div */
 .page-section:has(.ddg-gallery[data-under-header="on"]){padding-top:0!important}
+/* banner: data-banner="section" moves the hero section's own H1 text block into a strip across the top */
+.ddg-banner{position:absolute;left:0;right:0;top:var(--banner-top,0px);z-index:1001;box-sizing:border-box;padding:var(--banner-pad,.75em 4vw);
+  background:var(--banner-bg,#E8BFBB);text-align:center;pointer-events:auto}
+.ddg-banner>*{margin:0!important;font-size:var(--banner-size,clamp(.78rem,1.05vw,1rem))!important;line-height:1.35!important;
+  color:var(--banner-color,#611015)!important;letter-spacing:var(--banner-spacing,.04em)}
+@media(max-width:767px){.ddg-banner>*{font-size:var(--banner-size-mobile,.72rem)!important}}
+body.sqs-edit-mode-active .ddg-banner{display:none}
