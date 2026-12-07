@@ -1,0 +1,9 @@
+/* Courtney menu stickers: stickers pop around burger-menu links on hover. Settings on <div id="ct-menu-stickers"> in the Footer. */
+.header-menu-nav-item a{position:relative;display:inline-block}
+.cms-stk{position:absolute;z-index:-1;width:var(--cms-size,110px);height:auto;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--r)) scale(0);animation:cmsIn .45s cubic-bezier(.3,1.6,.5,1) var(--d,0s) forwards;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+.cms-stk.cms-out{animation:cmsOut .22s ease-in forwards}
+@keyframes cmsIn{to{transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}
+@keyframes cmsOut{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(1);opacity:1}to{transform:translate(-50%,-50%) rotate(calc(var(--r) + 20deg)) scale(.2);opacity:0}}
+@media(max-width:767px){.cms-stk{width:var(--cms-size-m,80px)}}
+@media(prefers-reduced-motion:reduce){.cms-stk{animation:none;transform:translate(-50%,-50%) rotate(var(--r))}}
+.cms-above .cms-stk{z-index:2}
