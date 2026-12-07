@@ -20,7 +20,7 @@ body.sqs-edit-mode-active #ct-vinyl{display:none}
 .ctv-arm{position:absolute;width:62%;height:auto;top:-14%;right:-22%;transform-origin:78% 12%;transform:rotate(-32deg);transition:transform .7s cubic-bezier(.5,0,.2,1);pointer-events:none;color:var(--ctv-arm,#611015);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 #ct-vinyl.is-on .ctv-arm{transform:rotate(0)}
 #ct-vinyl.is-on .ctv-disc{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 3px var(--ctv-glow,#E8BFBB),0 0 22px 6px var(--ctv-glow,#E8BFBB)}
-.ctv-tip{position:absolute;bottom:50%;left:calc(100% + 12px);transform:translateY(50%);white-space:nowrap;background:var(--ctv-label,#E8BFBB);color:var(--ctv-label-text,#611015);font-size:12px;font-weight:500;line-height:1;letter-spacing:.06em;padding:7px 11px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .3s}
+.ctv-tip{position:absolute;bottom:50%;left:calc(100% + 12px);transform:translateY(50%);white-space:nowrap;background:var(--ctv-tip-bg,var(--ctv-label,#E8BFBB));color:var(--ctv-tip,var(--ctv-label-text,#611015));font-size:12px;font-weight:500;line-height:1;letter-spacing:.06em;padding:7px 11px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .3s}
 #ct-vinyl[data-position$="right"] .ctv-tip{left:auto;right:calc(100% + 12px)}
 .ctv:hover .ctv-tip,.ctv:focus-visible .ctv-tip,#ct-vinyl.is-hint .ctv-tip{opacity:1}
 @media(hover:none){.ctv:hover .ctv-tip{opacity:0}}

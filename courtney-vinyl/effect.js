@@ -5,7 +5,7 @@
   const tracks=(d.tracks||'').split(',').map(s=>s.trim()).filter(Boolean),titles=(d.titles||'').split('|').map(s=>s.trim());
   if(!tracks.length)return;
   css('--ctv-size',d.size);css('--ctv-size-m',d.sizeMobile);css('--ctv-offset',d.offset);css('--ctv-offset-m',d.offsetMobile);
-  css('--ctv-color',d.color);css('--ctv-label',d.labelColor);css('--ctv-label-text',d.labelTextColor);css('--ctv-arm',d.armColor);css('--ctv-glow',d.glowColor);css('--ctv-weight',d.fontWeight);css('--ctv-heart',d.heartColor);
+  css('--ctv-color',d.color);css('--ctv-label',d.labelColor);css('--ctv-label-text',d.labelTextColor);css('--ctv-arm',d.armColor);css('--ctv-glow',d.glowColor);css('--ctv-weight',d.fontWeight);css('--ctv-heart',d.heartColor);css('--ctv-tip',d.tipColor);css('--ctv-tip-bg',d.tipBg);
   /* her font, e.g. data-font-name="Belvare" + data-font-url="…otf" */
   if(d.fontName){if(d.fontUrl)try{const f=new FontFace(d.fontName,`url("${d.fontUrl}")`);document.fonts.add(f);f.load().catch(()=>{})}catch(e){}w.style.setProperty('--ctv-font',`"${d.fontName}",serif`)}
   const ON=d.hintOn||'Sound off',OFF=d.hintOff||'Sound on',VOL=num(d.volume,.6),ROLL=num(d.roll,1),SPIN=num(d.playSpin,45);
