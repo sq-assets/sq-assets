@@ -9,7 +9,8 @@ body.sqs-edit-mode-active #ct-vinyl{display:none}
 .ctv-disc{position:absolute;inset:0;border-radius:50%;background-color:var(--ctv-color,#611015);background-image:repeating-radial-gradient(circle,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);box-shadow:0 6px 18px rgba(0,0,0,.25);transition:box-shadow .5s;will-change:transform}
 .ctv-label{position:absolute;inset:24%;display:flex;align-items:center;justify-content:center;color:var(--ctv-label,#E8BFBB);transition:transform .3s}
 .ctv-label svg{width:100%;height:auto;fill:currentColor;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
-.ctv-label span{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);color:var(--ctv-label-text,#611015);font-weight:600;font-size:calc(var(--ctv-size,84px)*.08);line-height:1;letter-spacing:.08em;text-transform:uppercase}
+.ctv-label span,.ctv-tip{font-family:var(--ctv-font,inherit)}
+.ctv-label span{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);color:var(--ctv-label-text,#611015);font-weight:var(--ctv-weight,400);font-size:calc(var(--ctv-size,84px)*.1);line-height:1;letter-spacing:.08em;text-transform:uppercase}
 .ctv-label::after{content:"";position:absolute;width:8%;height:8%;border-radius:50%;background:var(--ctv-color,#611015);left:50%;top:46%;transform:translate(-50%,-50%)}
 .ctv-label span:not(:empty)~*,.ctv-label:has(span:not(:empty))::after{display:none}
 .ctv-label.has-img{inset:31%;border-radius:50%;background:center/cover}

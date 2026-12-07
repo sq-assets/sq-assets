@@ -5,7 +5,9 @@
   const tracks=(d.tracks||'').split(',').map(s=>s.trim()).filter(Boolean),titles=(d.titles||'').split('|').map(s=>s.trim());
   if(!tracks.length)return;
   css('--ctv-size',d.size);css('--ctv-size-m',d.sizeMobile);css('--ctv-offset',d.offset);css('--ctv-offset-m',d.offsetMobile);
-  css('--ctv-color',d.color);css('--ctv-label',d.labelColor);css('--ctv-label-text',d.labelTextColor);css('--ctv-arm',d.armColor);css('--ctv-glow',d.glowColor);
+  css('--ctv-color',d.color);css('--ctv-label',d.labelColor);css('--ctv-label-text',d.labelTextColor);css('--ctv-arm',d.armColor);css('--ctv-glow',d.glowColor);css('--ctv-weight',d.fontWeight);
+  /* her font, e.g. data-font-name="Belvare" + data-font-url="…otf" */
+  if(d.fontName){if(d.fontUrl)try{const f=new FontFace(d.fontName,`url("${d.fontUrl}")`);document.fonts.add(f);f.load().catch(()=>{})}catch(e){}w.style.setProperty('--ctv-font',`"${d.fontName}",serif`)}
   const ON=d.hintOn||'Sound off',OFF=d.hintOff||'Sound on',VOL=num(d.volume,.6),ROLL=num(d.roll,1),SPIN=num(d.playSpin,45);
   w.innerHTML=`<button class="ctv" type="button" aria-pressed="false" aria-label="Play music"><span class="ctv-disc"><span class="ctv-label"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.6 10.3 20C4.2 14.5 0 10.8 0 6.3 0 2.7 2.8 0 6.4 0c2 0 4 .9 5.6 2.4C13.6.9 15.6 0 17.6 0 21.2 0 24 2.7 24 6.3c0 4.5-4.2 8.2-10.3 13.7z"/></svg><span></span></span></span><span class="ctv-sheen"></span><svg class="ctv-arm" viewBox="0 0 60 70" aria-hidden="true"><circle cx="47" cy="8" r="7" fill="currentColor"/><path d="M47 8 L40 46 L22 62" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="58" width="13" height="8" rx="2" transform="rotate(-40 20 62)" fill="currentColor"/></svg><span class="ctv-tip"></span></button>`;
   const b=w.firstChild,disc=b.querySelector('.ctv-disc'),lab=b.querySelector('.ctv-label'),tip=b.querySelector('.ctv-tip');
