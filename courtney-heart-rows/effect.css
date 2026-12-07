@@ -79,3 +79,4 @@ body.sqs-edit-mode-active .hr-title{display:none}
   font-family:var(--primary-button-font-font-family,inherit);font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
 .hr-close.hr-pill svg{display:none}
 .hr-close.hr-pill:hover,.hr-close.hr-pill:focus-visible{transform:none}
+.hr-static .hr-item{cursor:default}.hr-static .hr-item:hover img,.hr-static .hr-item:focus-visible img{transform:none}
