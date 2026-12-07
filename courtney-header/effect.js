@@ -9,8 +9,8 @@
   document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(!a)return;
     const u=new URL(a.getAttribute('href'),location.href);if(u.pathname!==location.pathname||!u.hash||u.hash.length<2)return;
     const id=decodeURIComponent(u.hash.slice(1));if(!document.getElementById(id))return;
-    e.preventDefault();e.stopPropagation();closeMenu();
-    setTimeout(()=>{go(id,true);history.replaceState(null,'',u.hash)},closeMenu&&document.body.classList.contains('header--menu-open')?350:60)},true);
+    e.preventDefault();e.stopPropagation();const was=document.body.classList.contains('header--menu-open');closeMenu();
+    setTimeout(()=>{go(id,true);history.replaceState(null,'',u.hash)},was?350:0)},true);
   /* arriving with #section in the address: jump again once the effects have set their heights */
   if(location.hash.length>1){const id=decodeURIComponent(location.hash.slice(1));
     if('scrollRestoration' in history)history.scrollRestoration='manual';
