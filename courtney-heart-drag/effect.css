@@ -83,3 +83,6 @@
   color:var(--banner-color,#611015)!important;letter-spacing:var(--banner-spacing,.04em)}
 @media(max-width:767px){.ddg-banner>*{font-size:var(--banner-size-mobile,.72rem)!important}}
 body.sqs-edit-mode-active .ddg-banner{display:none}
+/* second line as a small caps tag in the paragraph font: data-heading-sub="small" (size via --heading-sub-size, gap via --heading-sub-gap) */
+.ddg-gallery[data-heading-sub="small"] .ddg-heading h1 span+span{display:block!important;font-family:var(--body-font-font-family,inherit)!important;font-weight:var(--body-font-font-weight,400)!important;font-style:normal!important;text-transform:uppercase!important;letter-spacing:.3em;text-indent:.3em;font-size:var(--heading-sub-size,max(.22em,12px));line-height:1.2;margin-top:var(--heading-sub-gap,.35em)}
+.ddg-gallery[data-heading-sub="small"] .ddg-heading h1 span+span::before{content:none!important}
