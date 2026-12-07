@@ -1,8 +1,8 @@
 /* Courtney header: anchor links that land in the right place on a one-page site with pinned/scroll effects */
 (()=>{
-  const container=()=>document.querySelector('article.sections')||document.querySelector('#sections')||document.querySelector('main');
-  /* the outer box that holds the section (effects wrap some sections in taller scroll scenes) */
-  const outer=el=>{const c=container();let n=el;while(n.parentElement&&n.parentElement!==c&&n.parentElement!==document.body)n=n.parentElement;return n.parentElement===c?n:el};
+  /* the outer box that holds the section: effects wrap some sections in taller scroll scenes */
+  const isSec=x=>x.classList.contains('page-section')||!!x.querySelector(':scope > .page-section');
+  const outer=el=>{let n=el;while(n.parentElement&&n.parentElement!==document.body&&![...n.parentElement.children].some(s=>s!==n&&isSec(s)))n=n.parentElement;return n};
   const go=(id,smooth)=>{const el=id&&document.getElementById(id);if(!el)return false;
     const y=outer(el).getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});return true};
   const closeMenu=()=>{if(document.body.classList.contains('header--menu-open')){const b=document.querySelector('.header-burger-btn');b&&b.click()}};
