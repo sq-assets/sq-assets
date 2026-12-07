@@ -7,11 +7,15 @@ body.sqs-edit-mode-active #ct-vinyl{display:none}
 .ctv{all:unset;position:relative;display:block;width:100%;height:100%;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
 .ctv:focus-visible{outline:2px solid var(--ctv-arm,#611015);outline-offset:4px}
 .ctv-disc{position:absolute;inset:0;border-radius:50%;background-color:var(--ctv-color,#611015);background-image:repeating-radial-gradient(circle,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);box-shadow:0 6px 18px rgba(0,0,0,.25);transition:box-shadow .5s;will-change:transform}
-.ctv-label{position:absolute;inset:31%;border-radius:50%;background:var(--ctv-label,#E8BFBB) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ctv-label-text,#611015);font-weight:600;font-size:calc(var(--ctv-size,84px)*.085);line-height:1;letter-spacing:.08em;text-transform:uppercase}
-.ctv-label svg{width:34%;height:auto;fill:currentColor}
-.ctv-label::after{content:"";position:absolute;width:9%;height:9%;border-radius:50%;background:var(--ctv-color,#611015);left:50%;top:50%;transform:translate(-50%,-50%)}
-.ctv-label.has-img svg,.ctv-label.has-img span{display:none}
-.ctv-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 12%,transparent 18% 50%,rgba(255,255,255,.12) 62%,transparent 68%);-webkit-mask:radial-gradient(circle,transparent 31%,#000 32%);mask:radial-gradient(circle,transparent 31%,#000 32%)}
+.ctv-label{position:absolute;inset:24%;display:flex;align-items:center;justify-content:center;color:var(--ctv-label,#E8BFBB);transition:transform .3s}
+.ctv-label svg{width:100%;height:auto;fill:currentColor;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.ctv-label span{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);color:var(--ctv-label-text,#611015);font-weight:600;font-size:calc(var(--ctv-size,84px)*.08);line-height:1;letter-spacing:.08em;text-transform:uppercase}
+.ctv-label::after{content:"";position:absolute;width:8%;height:8%;border-radius:50%;background:var(--ctv-color,#611015);left:50%;top:46%;transform:translate(-50%,-50%)}
+.ctv-label span:not(:empty)~*,.ctv-label:has(span:not(:empty))::after{display:none}
+.ctv-label.has-img{inset:31%;border-radius:50%;background:center/cover}
+.ctv-label.has-img svg,.ctv-label.has-img span,.ctv-label.has-img::after{display:none}
+.ctv:hover .ctv-label{transform:scale(1.08)}
+.ctv-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 12%,transparent 18% 50%,rgba(255,255,255,.12) 62%,transparent 68%);-webkit-mask:radial-gradient(circle,transparent 26%,#000 27%);mask:radial-gradient(circle,transparent 26%,#000 27%)}
 .ctv-arm{position:absolute;width:62%;height:auto;top:-14%;right:-22%;transform-origin:78% 12%;transform:rotate(-32deg);transition:transform .7s cubic-bezier(.5,0,.2,1);pointer-events:none;color:var(--ctv-arm,#611015);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 #ct-vinyl.is-on .ctv-arm{transform:rotate(0)}
 #ct-vinyl.is-on .ctv-disc{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 3px var(--ctv-glow,#E8BFBB),0 0 22px 6px var(--ctv-glow,#E8BFBB)}
