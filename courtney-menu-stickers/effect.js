@@ -11,7 +11,8 @@
   /* add :main, :body or :both after a collection to choose its images, e.g. "/process:body,/stickers:both" */
   await Promise.all(cols.map(async c=>{const [col,m]=c.split(':'),use=m||src;try{const j=await (await fetch(col+'?format=json')).json();
     (j.items||[]).forEach(i=>{if(use!=='body'&&i.assetUrl)urls.push(i.assetUrl);if(use!=='main')(i.body||'').replace(/data-src="([^"]+)"/g,(x,u)=>urls.push(u))})}catch(e){}}));
-  urls=[...new Set(urls)].map(u=>u.split('?')[0]+'?format=500w');if(!urls.length)return;
+  /* the same sticker uploaded twice (same file name) only counts once */
+  {const seen=new Set();urls=urls.map(u=>u.split('?')[0]).filter(u=>{const f=decodeURIComponent(u.split('/').pop()).toLowerCase();if(seen.has(f))return false;seen.add(f);return true}).map(u=>u+'?format=500w')}if(!urls.length)return;
   urls.forEach(u=>{const im=new Image();im.src=u});
   if(matchMedia('(hover:none)').matches&&d.touch!=='on')return;
   /* stickers sit out to the left and right of the word, never over the titles */
