@@ -1,0 +1,4 @@
+/* Courtney background tile */
+.section-background.ct-tiled{background-repeat:repeat-y;background-position:center top;background-size:var(--ct-tile-w,100%) auto}
+.section-background.ct-tiled img{opacity:0!important}
+@media(max-width:767px){.section-background.ct-tiled{background-size:var(--ct-tile-wm,200%) auto}}
