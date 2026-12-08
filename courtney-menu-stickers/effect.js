@@ -8,8 +8,9 @@
   let urls=[];
   /* one or more collections, comma separated: data-collection="/process,/stickers" */
   const src=d.images||'body',cols=(d.collection||'/process').split(',').map(x=>x.trim()).filter(Boolean);
-  await Promise.all(cols.map(async col=>{try{const j=await (await fetch(col+'?format=json')).json();
-    (j.items||[]).forEach(i=>{if(src!=='body'&&i.assetUrl)urls.push(i.assetUrl);if(src!=='main')(i.body||'').replace(/data-src="([^"]+)"/g,(m,u)=>urls.push(u))})}catch(e){}}));
+  /* add :main, :body or :both after a collection to choose its images, e.g. "/process:body,/stickers:both" */
+  await Promise.all(cols.map(async c=>{const [col,m]=c.split(':'),use=m||src;try{const j=await (await fetch(col+'?format=json')).json();
+    (j.items||[]).forEach(i=>{if(use!=='body'&&i.assetUrl)urls.push(i.assetUrl);if(use!=='main')(i.body||'').replace(/data-src="([^"]+)"/g,(x,u)=>urls.push(u))})}catch(e){}}));
   urls=[...new Set(urls)].map(u=>u.split('?')[0]+'?format=500w');if(!urls.length)return;
   urls.forEach(u=>{const im=new Image();im.src=u});
   if(matchMedia('(hover:none)').matches&&d.touch!=='on')return;
