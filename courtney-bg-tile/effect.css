@@ -1,4 +1,6 @@
-/* Courtney background tile */
-.section-background.ct-tiled{background-repeat:repeat-y;background-position:center top;background-size:var(--ct-tile-w,100%) auto}
-.section-background.ct-tiled img{opacity:0!important}
-@media(max-width:767px){.section-background.ct-tiled{background-size:var(--ct-tile-wm,200%) auto}}
+/* Courtney background tile: the stretched photo is hidden straight away, the repeating pattern fades in once ready */
+.section-background.ct-tiling img{opacity:0!important}
+.section-background.ct-tiling{background-repeat:repeat-y;background-position:center top;background-size:var(--ct-tile-w,100%) auto}
+.section-background.ct-tiling::before{content:"";position:absolute;inset:0;background:var(--ct-tile-bg,#e9d9bf);z-index:0;transition:opacity .5s}
+.section-background.ct-tiled::before{opacity:0}
+@media(max-width:767px){.section-background.ct-tiling{background-size:var(--ct-tile-wm,200%) auto}}

@@ -11,8 +11,8 @@
       cv.toBlob(b=>b?ok(URL.createObjectURL(b)):no(),'image/jpeg',.9)};im.onerror=no;im.src=src}));
   const apply=()=>document.querySelectorAll('.page-section .section-background img').forEach(img=>{
     const raw=img.getAttribute('data-src')||img.currentSrc||img.src||'';if(!raw||!ids.some(id=>raw.includes(id)))return;
-    const bg=img.closest('.section-background');if(!bg||bg.dataset.ctTile)return;bg.dataset.ctTile=1;
-    tile(raw.split('?')[0]+'?format=2500w').then(u=>{bg.style.backgroundImage=`url("${u}")`;bg.classList.add('ct-tiled')}).catch(()=>{delete bg.dataset.ctTile})});
+    const bg=img.closest('.section-background');if(!bg||bg.dataset.ctTile)return;bg.dataset.ctTile=1;bg.classList.add('ct-tiling');
+    tile(raw.split('?')[0]+'?format=2500w').then(u=>{bg.style.backgroundImage=`url("${u}")`;bg.classList.add('ct-tiled')}).catch(()=>{delete bg.dataset.ctTile;bg.classList.remove('ct-tiling')})});
   document.documentElement.style.setProperty('--ct-tile-w',W);document.documentElement.style.setProperty('--ct-tile-wm',WM);
   apply();new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
 };document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();
