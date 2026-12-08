@@ -22,9 +22,9 @@
     el.classList.toggle('pr-noimg',!imgs&&!nums);el.classList.toggle('pr-right',ds.side==='right');
     const media=document.createElement('div'),text=document.createElement('div');media.className='pr-media';text.className='pr-text';
     const stk=[];
-    /* extra stickers from another blog: data-sticker-collection="/stickers" (post main images + images in posts), shared out so none repeat */
+    /* extra stickers from another blog: data-sticker-collection (default "/stickers", "off" to skip) (post main images + images in posts), shared out so none repeat */
     const fname=u=>decodeURIComponent(u.split('?')[0].split('/').pop()).toLowerCase(),used=new Set();
-    let pool=[];if(STK&&ds.stickerCollection){const sj=await fetch(ds.stickerCollection.replace(/\/$/,'')+'?format=json').then(r=>r.json()).catch(()=>({}));
+    const SC=ds.stickerCollection||'/stickers';let pool=[];if(STK&&SC!=='off'){const sj=await fetch(SC.replace(/\/$/,'')+'?format=json').then(r=>r.json()).catch(()=>({}));
       (sj.items||[]).forEach(p=>{if(p.assetUrl)pool.push(p.assetUrl.split('?')[0]);bodyImgs(p.body).forEach(u=>pool.push(u))});
       const seen=new Set();pool=pool.filter(u=>{const f=fname(u);if(seen.has(f))return false;seen.add(f);return true}).sort(()=>Math.random()-.5)}
     const PER=parseInt(ds.stickerCount)||3;items.forEach(it=>bodyImgs(it.body).forEach(u=>used.add(fname(u))));
