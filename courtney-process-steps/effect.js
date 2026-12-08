@@ -22,6 +22,12 @@
     el.classList.toggle('pr-noimg',!imgs&&!nums);el.classList.toggle('pr-right',ds.side==='right');
     const media=document.createElement('div'),text=document.createElement('div');media.className='pr-media';text.className='pr-text';
     const stk=[];
+    /* extra stickers from another blog: data-sticker-collection="/stickers" (post main images + images in posts), shared out so none repeat */
+    const fname=u=>decodeURIComponent(u.split('?')[0].split('/').pop()).toLowerCase(),used=new Set();
+    let pool=[];if(STK&&ds.stickerCollection){const sj=await fetch(ds.stickerCollection.replace(/\/$/,'')+'?format=json').then(r=>r.json()).catch(()=>({}));
+      (sj.items||[]).forEach(p=>{if(p.assetUrl)pool.push(p.assetUrl.split('?')[0]);bodyImgs(p.body).forEach(u=>pool.push(u))});
+      const seen=new Set();pool=pool.filter(u=>{const f=fname(u);if(seen.has(f))return false;seen.add(f);return true}).sort(()=>Math.random()-.5)}
+    const PER=parseInt(ds.stickerCount)||3;items.forEach(it=>bodyImgs(it.body).forEach(u=>used.add(fname(u))));
     items.forEach((it,i)=>{
       const src=it.assetUrl?it.assetUrl+'?format=1500w':'';
       const no=String(i+1).padStart(2,'0');
@@ -35,6 +41,7 @@
       /* stickers: images in the post body (or the thumbnail, in numbers mode) */
       const list=STK?bodyImgs(it.body):[];
       if(STK&&!list.length&&nums&&it.assetUrl)list.push(it.assetUrl.split('?')[0]);
+      if(pool.length){list.forEach(u=>used.add(fname(u)));while(list.length<PER&&pool.length){const u=pool.shift();if(!used.has(fname(u))){used.add(fname(u));list.push(u)}}}
       stk[i]=list.map((u,k)=>{
         const r=v=>rnd(i*131+k*17+v);
         const im=new Image();im.src=u+'?format=500w';im.alt='';im.className='pr-stk';
